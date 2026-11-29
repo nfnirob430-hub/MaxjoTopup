@@ -94,6 +94,14 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
  width:75px;height:75px;border-radius:50%;
  object-fit:cover;margin:auto
 }
+.admin-box{
+ background:#151e30;border:1px solid #35d5ff;
+ border-radius:12px;padding:15px;margin-top:15px
+}
+.admin-btn{
+ background:#087eae;color:white;border:0;
+ padding:12px;border-radius:8px;width:100%;margin-top:10px
+}
 </style>
 </head>
 
@@ -116,7 +124,7 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
   <small>আপনার পছন্দের প্যাকেজ বেছে নিন</small>
  </div>
 
- <div class="notice" id="notice">
+ <div class="notice">
   24 HOURS ACTIVE — আমাদের সার্ভিস ২৪ ঘণ্টা চালু থাকে।
  </div>
 
@@ -249,6 +257,27 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
   <p id="userEmail">Login / Register</p>
   <button class="buy" id="loginBtn" onclick="googleLogin()">Login with Google</button>
   <button class="back hidden" id="logoutBtn" onclick="googleLogout()">Logout</button>
+  <button id="adminBtn" class="admin-btn hidden" onclick="navigate('admin',null)">
+   ADMIN PANEL
+  </button>
+ </div>
+</section>
+
+<section id="admin" class="hidden">
+ <button class="back" onclick="navigate('profile',null)">← Back</button>
+ <h2>⚙️ ADMIN PANEL</h2>
+
+ <div class="admin-box">
+  <h3>MAXJO TOPUP Admin</h3>
+  <p>Admin: nfnirob430@gmail.com</p>
+  <p>Admin UID: I6sRDQEmv7g9nidLQXExKlxJeyo2</p>
+  <hr>
+  <h3>📦 Order Management</h3>
+  <p>অর্ডার পরিচালনার জন্য নিরাপদ Backend প্রয়োজন।</p>
+  <h3>💰 Add Money Approval</h3>
+  <p>অনুরোধ অনুমোদনের জন্য নিরাপদ Backend প্রয়োজন।</p>
+  <h3>👥 User Management</h3>
+  <p>ব্যবহারকারী পরিচালনার জন্য নিরাপদ Backend প্রয়োজন।</p>
  </div>
 </section>
 
@@ -318,7 +347,7 @@ let currentPackage='';
 let currentPrice=0;
 
 function hideAll(){
- ['home','products','order','orders','addmoney','profile']
+ ['home','products','order','orders','addmoney','profile','admin']
  .forEach(id=>document.getElementById(id).classList.add('hidden'));
 }
 
@@ -493,6 +522,8 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const provider=new GoogleAuthProvider();
 
+const ADMIN_UID="I6sRDQEmv7g9nidLQXExKlxJeyo2";
+
 window.googleLogin=async function(){
  try{
   await signInWithPopup(auth,provider);
@@ -517,6 +548,7 @@ onAuthStateChanged(auth,user=>{
  const photo=document.getElementById('userPhoto');
  const login=document.getElementById('loginBtn');
  const logout=document.getElementById('logoutBtn');
+ const adminBtn=document.getElementById('adminBtn');
 
  if(user){
   name.textContent=user.displayName||"User";
@@ -531,12 +563,15 @@ onAuthStateChanged(auth,user=>{
 
   login.classList.add('hidden');
   logout.classList.remove('hidden');
+
+  adminBtn.classList.toggle('hidden',user.uid!==ADMIN_UID);
  }else{
   name.textContent="MAXJO TOPUP Account";
   email.textContent="Login / Register";
   photo.classList.add('hidden');
   login.classList.remove('hidden');
   logout.classList.add('hidden');
+  adminBtn.classList.add('hidden');
  }
 });
 </script>
