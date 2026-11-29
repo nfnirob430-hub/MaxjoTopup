@@ -2,612 +2,352 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
- <meta name="google-site-verification" content="eWQq8IlrR13WzcyYmwRCF0KKWl12bAwugbFvf1W31h0" />
+<meta name="google-site-verification" content="eWQq8IlrR13WzcyYmwRCF0KKWl12bAwugbFvf1W31h0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAXJO TOPUP</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090d18;color:#fff;
- font-family:Arial,sans-serif;padding-bottom:80px
-}
-header{
- background:#111a2b;padding:12px 17px;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #263650
-}
+body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif;padding-bottom:80px}
+header{background:#111a2b;padding:12px 17px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263650}
 .logo{font-size:23px;font-weight:900;color:#35d5ff}
-.google{
- background:white;border:0;border-radius:50%;
- width:40px;height:40px;display:flex;
- align-items:center;justify-content:center
-}
+.google{background:white;border:0;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
 .container{padding:15px;max-width:650px;margin:auto}
-.hero{
- background:linear-gradient(120deg,#123b67,#16203c);
- padding:24px;border-radius:15px;margin:15px 0
-}
+.hero{background:linear-gradient(120deg,#123b67,#16203c);padding:24px;border-radius:15px;margin:15px 0}
 .hero h2{margin:0 0 8px;color:#48dfff}
-.notice{
- background:#17253c;border:1px solid #294968;
- padding:13px;border-radius:10px;text-align:center;
- color:#55dcff;margin:14px 0
-}
+.notice{background:#17253c;border:1px solid #294968;padding:13px;border-radius:10px;text-align:center;color:#55dcff;margin:14px 0}
 .section-title{font-size:18px;margin:22px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.category{
- background:#151e30;border:1px solid #293a55;
- border-radius:12px;overflow:hidden;cursor:pointer
-}
+.category{background:#151e30;border:1px solid #293a55;border-radius:12px;overflow:hidden;cursor:pointer}
 .category img{width:100%;height:105px;object-fit:cover}
 .category div:not(.category-art){padding:12px;text-align:center;font-weight:bold}
-.category-art{
- height:105px;padding:8px;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:3px;
- overflow:hidden
-}
+.category-art{height:105px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden}
 .category-art span{font-size:42px;line-height:1.2}
 .category-art b{font-size:17px;letter-spacing:2px}
-.category-art small{font-size:10px;color:#fff}
-.weekly-art{
- background:radial-gradient(circle,#842bff,#250052 65%,#090d18);
- border-bottom:2px solid #c45cff;
- text-shadow:0 0 12px #d18cff
-}
-.monthly-art{
- background:radial-gradient(circle,#ffbd35,#603000 65%,#160900);
- border-bottom:2px solid #ffbd35;
- text-shadow:0 0 12px #ffca57
-}
-.card{
- background:#151e30;padding:15px;border-radius:12px;
- margin-bottom:12px;border:1px solid #293a55
-}
+.category-art small{font-size:10px;color:white}
+.weekly-art{background:radial-gradient(circle,#842bff,#250052 65%,#090d18);border-bottom:2px solid #c45cff;text-shadow:0 0 12px #d18cff}
+.monthly-art{background:radial-gradient(circle,#ffbd35,#603000 65%,#160900);border-bottom:2px solid #ffbd35;text-shadow:0 0 12px #ffca57}
+.card{background:#151e30;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #293a55}
 .package{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .price{color:#42e4bd;font-weight:bold}
 button{cursor:pointer}
-.buy{
- background:#08a9d6;color:white;border:0;
- border-radius:8px;padding:10px 16px;font-weight:bold
-}
-.back{
- background:#293a55;color:white;border:0;
- padding:10px 15px;border-radius:8px;margin-bottom:12px
-}
+.buy{background:#08a9d6;color:white;border:0;border-radius:8px;padding:10px 16px;font-weight:bold}
+.back{background:#293a55;color:white;border:0;padding:10px 15px;border-radius:8px;margin-bottom:12px}
 .hidden{display:none!important}
-input,select{
- width:100%;padding:13px;margin:8px 0;
- background:#0d1627;border:1px solid #344762;
- border-radius:8px;color:white
-}
-.copy{
- background:#168e72;color:white;border:0;
- padding:9px 13px;border-radius:7px
-}
-.payrow{
- display:flex;align-items:center;justify-content:space-between;
- background:#0d1627;padding:10px;border-radius:8px;
- margin:8px 0;gap:10px
-}
-.bottom{
- position:fixed;bottom:0;left:0;right:0;
- background:#111a2b;display:flex;
- justify-content:space-around;padding:12px 3px;
- border-top:1px solid #293a55;z-index:5
-}
+input,select{width:100%;padding:13px;margin:8px 0;background:#0d1627;border:1px solid #344762;border-radius:8px;color:white}
+.copy{background:#168e72;color:white;border:0;padding:9px 13px;border-radius:7px}
+.payrow{display:flex;align-items:center;justify-content:space-between;background:#0d1627;padding:10px;border-radius:8px;margin:8px 0;gap:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111a2b;display:flex;justify-content:space-around;padding:12px 3px;border-top:1px solid #293a55;z-index:5}
 .bottom button{background:none;border:0;color:#c4d0e2;font-size:12px}
 .bottom button span{display:block;font-size:19px;margin-bottom:4px}
 .bottom button.active{color:#39d9ff}
 footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
 .form-title{color:#48dfff;margin-top:18px}
-.telegram-float{
- position:fixed;right:15px;bottom:90px;
- width:52px;height:52px;background:#229ED9;color:white;
- border-radius:50%;display:flex;align-items:center;
- justify-content:center;font-size:27px;text-decoration:none;
- z-index:9999;box-shadow:0 3px 12px #0008
-}
-#userPhoto{
- width:75px;height:75px;border-radius:50%;
- object-fit:cover;margin:auto
-}
-.admin-box{
- background:#151e30;border:1px solid #35d5ff;
- border-radius:12px;padding:15px;margin-top:15px
-}
-.admin-btn{
- background:#087eae;color:white;border:0;
- padding:12px;border-radius:8px;width:100%;margin-top:10px
-}
+.telegram-float{position:fixed;right:15px;bottom:90px;width:52px;height:52px;background:#229ED9;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;text-decoration:none;z-index:9999;box-shadow:0 3px 12px #0008}
+#userPhoto{width:75px;height:75px;border-radius:50%;object-fit:cover;margin:auto}
+.admin-box{background:#151e30;border:1px solid #35d5ff;border-radius:12px;padding:15px;margin-top:15px}
+.admin-btn{background:#087eae;color:white;border:0;padding:12px;border-radius:8px;width:100%;margin-top:10px}
 </style>
 </head>
 
 <body>
-
 <header>
- <div class="logo">MAXJO TOPUP</div>
- <button class="google" onclick="googleLogin()">
-  <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-       width="22" height="22" alt="Google">
- </button>
+<div class="logo">MAXJO TOPUP</div>
+<button class="google" onclick="googleLogin()">
+<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="22" height="22" alt="Google">
+</button>
 </header>
 
 <main class="container">
-
 <section id="home">
- <div class="hero">
-  <h2>MAXJO TOPUP</h2>
-  <p>Fast & Trusted Gaming Top Up Service</p>
-  <small>আপনার পছন্দের প্যাকেজ বেছে নিন</small>
- </div>
-
- <div class="notice">
-  24 HOURS ACTIVE — আমাদের সার্ভিস ২৪ ঘণ্টা চালু থাকে।
- </div>
-
- <h3 class="section-title">🔥 Special Offers</h3>
- <div class="grid">
-  <div class="card">💎 Diamond Offer<br><small>সাশ্রয়ী প্যাকেজ</small></div>
-  <div class="card">🎁 Weekly Offer<br><small>বিশেষ প্যাকেজ</small></div>
- </div>
-
- <h3 class="section-title">🎮 Top Up Categories</h3>
- <div class="grid">
-
-  <div class="category" onclick="showCategory('uid')">
-   <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500" alt="Diamond">
-   <div>💎 UID TOPUP</div>
-  </div>
-
-  <div class="category" onclick="showCategory('weekly')">
-   <div class="category-art weekly-art">
-    <span>👑</span>
-    <b>WEEKLY PASS</b>
-    <small>PREMIUM MEMBERSHIP</small>
-   </div>
-   <div>📅 WEEKLY</div>
-  </div>
-
-  <div class="category" onclick="showCategory('monthly')">
-   <div class="category-art monthly-art">
-    <span>🌙</span>
-    <b>MONTHLY PASS</b>
-    <small>GOLDEN MEMBERSHIP</small>
-   </div>
-   <div>🌙 MONTHLY</div>
-  </div>
-
-  <div class="category" onclick="showCategory('level')">
-   <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500" alt="Level Up">
-   <div>🚀 LEVEL UP PASS</div>
-  </div>
-
-  <div class="category" onclick="showCategory('lite')">
-   <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500" alt="Weekly Lite">
-   <div>⚡ WEEKLY LITE</div>
-  </div>
-
-  <div class="category" onclick="showCategory('other')">
-   <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500" alt="Other Services">
-   <div>🛠 OTHER SERVICES</div>
-  </div>
-
- </div>
-
- <h3 class="section-title">📦 Recent Orders</h3>
- <div class="card" style="text-align:center;color:#9aabc2">
-  এখনো কোনো অর্ডার নেই।
- </div>
+<div class="hero">
+<h2>MAXJO TOPUP</h2>
+<p>Fast & Trusted Gaming Top Up Service</p>
+<small>আপনার পছন্দের প্যাকেজ বেছে নিন</small>
+</div>
+<div class="notice">24 HOURS ACTIVE — আমাদের সার্ভিস ২৪ ঘণ্টা চালু থাকে।</div>
+<h3 class="section-title">🔥 Special Offers</h3>
+<div class="grid">
+<div class="card">💎 Diamond Offer<br><small>সাশ্রয়ী প্যাকেজ</small></div>
+<div class="card">🎁 Weekly Offer<br><small>বিশেষ প্যাকেজ</small></div>
+</div>
+<h3 class="section-title">🎮 Top Up Categories</h3>
+<div class="grid">
+<div class="category" onclick="showCategory('uid')">
+<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500" alt="Diamond">
+<div>💎 UID TOPUP</div>
+</div>
+<div class="category" onclick="showCategory('weekly')">
+<div class="category-art weekly-art"><span>👑</span><b>WEEKLY PASS</b><small>PREMIUM MEMBERSHIP</small></div>
+<div>📅 WEEKLY</div>
+</div>
+<div class="category" onclick="showCategory('monthly')">
+<div class="category-art monthly-art"><span>🌙</span><b>MONTHLY PASS</b><small>GOLDEN MEMBERSHIP</small></div>
+<div>🌙 MONTHLY</div>
+</div>
+<div class="category" onclick="showCategory('level')">
+<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500" alt="Level Up">
+<div>🚀 LEVEL UP PASS</div>
+</div>
+<div class="category" onclick="showCategory('lite')">
+<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500" alt="Weekly Lite">
+<div>⚡ WEEKLY LITE</div>
+</div>
+<div class="category" onclick="showCategory('other')">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500" alt="Other Services">
+<div>🛠 OTHER SERVICES</div>
+</div>
+</div>
+<h3 class="section-title">📦 Recent Orders</h3>
+<div class="card" style="text-align:center;color:#9aabc2">এখনো কোনো অর্ডার নেই।</div>
 </section>
 
 <section id="products" class="hidden">
- <button class="back" onclick="goHome()">← Back</button>
- <h2 id="categoryTitle">Packages</h2>
- <div id="packageList"></div>
+<button class="back" onclick="goHome()">← Back</button>
+<h2 id="categoryTitle">Packages</h2>
+<div id="packageList"></div>
 </section>
 
 <section id="order" class="hidden">
- <button class="back" onclick="goHome()">← Back</button>
- <h2>🛒 অর্ডার করুন</h2>
- <div class="card">
-  <p>প্যাকেজ: <b id="selectedPackage"></b></p>
-  <p>মূল্য: <b class="price" id="selectedPrice"></b></p>
-
-  <h3 class="form-title">Player UID</h3>
-  <input id="playerID" placeholder="আপনার Player UID লিখুন">
-
-  <h3 class="form-title">পেমেন্ট মাধ্যম</h3>
-  <select id="paymentMethod" onchange="showPaymentNumber('order')">
-   <option value="">পেমেন্ট মাধ্যম নির্বাচন করুন</option>
-   <option value="bKash">bKash</option>
-   <option value="Nagad">Nagad</option>
-  </select>
-
-  <div id="orderPaymentNumber" class="hidden">
-   <p id="orderPaymentTitle"></p>
-   <div class="payrow">
-    <b id="orderPaymentText"></b>
-    <button class="copy" onclick="copyNumber('orderPaymentText')">Copy</button>
-   </div>
-  </div>
-
-  <h3 class="form-title">Transaction ID</h3>
-  <input id="trx" placeholder="Transaction ID লিখুন">
-
-  <button class="buy" style="width:100%" onclick="submitOrder()">
-   অর্ডার জমা দিন
-  </button>
-  <small style="color:#9aabc2">
-   এটি ডেমো ফর্ম। বাস্তব অর্ডার সংরক্ষণের জন্য নিরাপদ ব্যাকএন্ড প্রয়োজন।
-  </small>
- </div>
+<button class="back" onclick="goHome()">← Back</button>
+<h2>🛒 অর্ডার করুন</h2>
+<div class="card">
+<p>প্যাকেজ: <b id="selectedPackage"></b></p>
+<p>মূল্য: <b class="price" id="selectedPrice"></b></p>
+<h3 class="form-title">Player UID</h3>
+<input id="playerID" placeholder="আপনার Player UID লিখুন">
+<h3 class="form-title">পেমেন্ট মাধ্যম</h3>
+<select id="paymentMethod" onchange="showPaymentNumber('order')">
+<option value="">পেমেন্ট মাধ্যম নির্বাচন করুন</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+</select>
+<div id="orderPaymentNumber" class="hidden">
+<p id="orderPaymentTitle"></p>
+<div class="payrow"><b id="orderPaymentText"></b><button class="copy" onclick="copyNumber('orderPaymentText')">Copy</button></div>
+</div>
+<h3 class="form-title">Transaction ID</h3>
+<input id="trx" placeholder="Transaction ID লিখুন">
+<button class="buy" style="width:100%" onclick="submitOrder()">অর্ডার জমা দিন</button>
+<small style="color:#9aabc2">এটি ডেমো ফর্ম। বাস্তব অর্ডার সংরক্ষণের জন্য নিরাপদ ব্যাকএন্ড প্রয়োজন।</small>
+</div>
 </section>
 
 <section id="orders" class="hidden">
- <h2>📦 My Orders</h2>
- <div class="card">এখনো কোনো অর্ডার নেই।</div>
+<h2>📦 My Orders</h2>
+<div class="card">এখনো কোনো অর্ডার নেই।</div>
 </section>
 
 <section id="addmoney" class="hidden">
- <h2>💰 Add Money</h2>
- <div class="card">
-  <h3 class="form-title">টাকার পরিমাণ</h3>
-  <input id="addAmount" type="number" min="1" placeholder="কত টাকা Add করবেন?">
-
-  <h3 class="form-title">পেমেন্ট মাধ্যম নির্বাচন করুন</h3>
-  <select id="addMethod" onchange="showPaymentNumber('add')">
-   <option value="">পেমেন্ট মাধ্যম নির্বাচন করুন</option>
-   <option value="bKash">bKash</option>
-   <option value="Nagad">Nagad</option>
-  </select>
-
-  <div id="addPaymentNumber" class="hidden">
-   <p id="addPaymentTitle"></p>
-   <div class="payrow">
-    <b id="addPaymentText"></b>
-    <button class="copy" onclick="copyNumber('addPaymentText')">Copy</button>
-   </div>
-  </div>
-
-  <h3 class="form-title">Transaction ID</h3>
-  <input id="addTrx" placeholder="Transaction ID লিখুন">
-
-  <button class="buy" style="width:100%" onclick="submitAddMoney()">
-   Submit Request
-  </button>
-  <p style="color:#9aabc2;font-size:12px">
-   এটি ডেমো Add Money ফর্ম।
-  </p>
- </div>
+<h2>💰 Add Money</h2>
+<div class="card">
+<h3 class="form-title">টাকার পরিমাণ</h3>
+<input id="addAmount" type="number" min="1" placeholder="কত টাকা Add করবেন?">
+<h3 class="form-title">পেমেন্ট মাধ্যম নির্বাচন করুন</h3>
+<select id="addMethod" onchange="showPaymentNumber('add')">
+<option value="">পেমেন্ট মাধ্যম নির্বাচন করুন</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+</select>
+<div id="addPaymentNumber" class="hidden">
+<p id="addPaymentTitle"></p>
+<div class="payrow"><b id="addPaymentText"></b><button class="copy" onclick="copyNumber('addPaymentText')">Copy</button></div>
+</div>
+<h3 class="form-title">Transaction ID</h3>
+<input id="addTrx" placeholder="Transaction ID লিখুন">
+<button class="buy" style="width:100%" onclick="submitAddMoney()">Submit Request</button>
+<p style="color:#9aabc2;font-size:12px">এটি ডেমো Add Money ফর্ম।</p>
+</div>
 </section>
 
 <section id="profile" class="hidden">
- <h2>👤 My Profile</h2>
- <div class="card" style="text-align:center">
-  <img id="userPhoto" class="hidden" alt="Profile photo">
-  <h3 id="userName">MAXJO TOPUP Account</h3>
-  <p id="userEmail">Login / Register</p>
-  <button class="buy" id="loginBtn" onclick="googleLogin()">Login with Google</button>
-  <button class="back hidden" id="logoutBtn" onclick="googleLogout()">Logout</button>
-  <button id="adminBtn" class="admin-btn hidden" onclick="navigate('admin',null)">
-   ADMIN PANEL
-  </button>
- </div>
+<h2>👤 My Profile</h2>
+<div class="card" style="text-align:center">
+<img id="userPhoto" class="hidden" alt="Profile photo">
+<h3 id="userName">MAXJO TOPUP Account</h3>
+<p id="userEmail">Login / Register</p>
+<button class="buy" id="loginBtn" onclick="googleLogin()">Login with Google</button>
+<button class="back hidden" id="logoutBtn" onclick="googleLogout()">Logout</button>
+<button id="adminBtn" class="admin-btn hidden" onclick="navigate('admin',null)">ADMIN PANEL</button>
+</div>
 </section>
 
 <section id="admin" class="hidden">
- <button class="back" onclick="navigate('profile',null)">← Back</button>
- <h2>⚙️ ADMIN PANEL</h2>
- <div class="admin-box">
-  <h3>MAXJO TOPUP Admin</h3>
-  <p>Admin: nfnirob430@gmail.com</p>
-  <hr>
-  <h3>📦 Order Management</h3>
-  <p>অর্ডার পরিচালনার জন্য নিরাপদ Backend প্রয়োজন।</p>
-  <h3>💰 Add Money Approval</h3>
-  <p>অনুরোধ অনুমোদনের জন্য নিরাপদ Backend প্রয়োজন।</p>
-  <h3>👥 User Management</h3>
-  <p>ব্যবহারকারী পরিচালনার জন্য নিরাপদ Backend প্রয়োজন।</p>
- </div>
+<button class="back" onclick="navigate('profile',null)">← Back</button>
+<h2>⚙️ ADMIN PANEL</h2>
+<div class="admin-box">
+<h3>MAXJO TOPUP Admin</h3>
+<p>Admin: nfnirob430@gmail.com</p>
+<hr>
+<h3>📦 Order Management</h3>
+<p>অর্ডার পরিচালনার জন্য নিরাপদ Backend প্রয়োজন।</p>
+<h3>💰 Add Money Approval</h3>
+<p>অনুরোধ অনুমোদনের জন্য নিরাপদ Backend প্রয়োজন।</p>
+<h3>👥 User Management</h3>
+<p>ব্যবহারকারী পরিচালনার জন্য নিরাপদ Backend প্রয়োজন।</p>
+</div>
 </section>
-
 </main>
 
 <footer>© 2026 MAXJO TOPUP | All Rights Reserved</footer>
 
 <nav class="bottom">
- <button class="active" onclick="navigate('home',this)">
-  <span>🏠</span>HOME
- </button>
- <button onclick="navigate('orders',this)">
-  <span>📦</span>ORDERS
- </button>
- <button onclick="navigate('addmoney',this)">
-  <span>💰</span>ADD MONEY
- </button>
- <button onclick="navigate('profile',this)">
-  <span>👤</span>PROFILE
- </button>
+<button class="active" onclick="navigate('home',this)"><span>🏠</span>HOME</button>
+<button onclick="navigate('orders',this)"><span>📦</span>ORDERS</button>
+<button onclick="navigate('addmoney',this)"><span>💰</span>ADD MONEY</button>
+<button onclick="navigate('profile',this)"><span>👤</span>PROFILE</button>
 </nav>
 
-<a class="telegram-float" href="https://t.me/maxjotopup"
- target="_blank" rel="noopener">➤</a>
+<a class="telegram-float" href="https://t.me/maxjotopup" target="_self" rel="noopener">➤</a>
 
 <script>
 const packages={
- uid:[
-  ['115 Diamonds',80],['240 Diamonds',160],
-  ['355 Diamonds',240],['480 Diamonds',320],
-  ['610 Diamonds',400],['850 Diamonds',560],
-  ['1090 Diamonds',720],['1240 Diamonds',820],
-  ['1480 Diamonds',980],['1850 Diamonds',1220],
-  ['2180 Diamonds',1440],['2530 Diamonds',1660],
-  ['3000 Diamonds',1960]
- ],
- weekly:[
-  ['Weekly',155],['2X Weekly',310],
-  ['3X Weekly',465],['4X Weekly',620]
- ],
- monthly:[
-  ['Monthly',770],['2X Monthly',1540],
-  ['3X Monthly',2310],['4X Monthly',3080],
-  ['Monthly + Weekly',925],
-  ['2X Monthly + Weekly',1695],
-  ['3X Monthly + Weekly',2465],
-  ['4X Monthly + Weekly',3235]
- ],
- lite:[
-  ['Weekly Lite',35],['2X Weekly Lite',70],
-  ['3X Weekly Lite',105],['4X Weekly Lite',140]
- ],
- level:[],
- other:[]
+uid:[['115 Diamonds',80],['240 Diamonds',160],['355 Diamonds',240],['480 Diamonds',320],['610 Diamonds',400],['850 Diamonds',560],['1090 Diamonds',720],['1240 Diamonds',820],['1480 Diamonds',980],['1850 Diamonds',1220],['2180 Diamonds',1440],['2530 Diamonds',1660],['3000 Diamonds',1960]],
+weekly:[['Weekly',155],['2X Weekly',310],['3X Weekly',465],['4X Weekly',620]],
+monthly:[['Monthly',770],['2X Monthly',1540],['3X Monthly',2310],['4X Monthly',3080],['Monthly + Weekly',925],['2X Monthly + Weekly',1695],['3X Monthly + Weekly',2465],['4X Monthly + Weekly',3235]],
+lite:[['Weekly Lite',35],['2X Weekly Lite',70],['3X Weekly Lite',105],['4X Weekly Lite',140]],
+level:[],other:[]
 };
-
-const titles={
- uid:'💎 UID TOPUP',
- weekly:'📅 WEEKLY',
- monthly:'🌙 MONTHLY',
- level:'🚀 LEVEL UP PASS',
- lite:'⚡ WEEKLY LITE',
- other:'🛠 OTHER SERVICES'
-};
-
-let currentPackage='';
-let currentPrice=0;
+const titles={uid:'💎 UID TOPUP',weekly:'📅 WEEKLY',monthly:'🌙 MONTHLY',level:'🚀 LEVEL UP PASS',lite:'⚡ WEEKLY LITE',other:'🛠 OTHER SERVICES'};
+let currentPackage='',currentPrice=0;
 
 function hideAll(){
- ['home','products','order','orders','addmoney','profile','admin']
- .forEach(id=>document.getElementById(id).classList.add('hidden'));
+['home','products','order','orders','addmoney','profile','admin'].forEach(id=>document.getElementById(id).classList.add('hidden'));
 }
-
 function navigate(page,button){
- hideAll();
- document.getElementById(page).classList.remove('hidden');
- document.querySelectorAll('.bottom button')
- .forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- window.scrollTo(0,0);
+hideAll();
+document.getElementById(page).classList.remove('hidden');
+document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
+window.scrollTo(0,0);
 }
-
-function goHome(){
- navigate('home',document.querySelector('.bottom button'));
-}
-
+function goHome(){navigate('home',document.querySelector('.bottom button'))}
 function showCategory(category){
- hideAll();
- document.getElementById('products').classList.remove('hidden');
- document.getElementById('categoryTitle').textContent=titles[category];
-
- const list=document.getElementById('packageList');
- list.innerHTML='';
-
- if(!packages[category].length){
-  list.innerHTML='<div class="card">এই ক্যাটাগরির প্যাকেজ শিগগিরই যোগ করা হবে।</div>';
-  window.scrollTo(0,0);
-  return;
- }
-
- packages[category].forEach(item=>{
-  const div=document.createElement('div');
-  div.className='card package';
-
-  const info=document.createElement('div');
-  const name=document.createElement('b');
-  name.textContent=item[0];
-
-  const price=document.createElement('div');
-  price.className='price';
-  price.textContent=item[1]+'৳';
-
-  info.append(name,price);
-
-  const btn=document.createElement('button');
-  btn.className='buy';
-  btn.textContent='BUY NOW';
-  btn.onclick=()=>openOrder(item[0],item[1]);
-
-  div.append(info,btn);
-  list.appendChild(div);
- });
-
- window.scrollTo(0,0);
+hideAll();
+document.getElementById('products').classList.remove('hidden');
+document.getElementById('categoryTitle').textContent=titles[category];
+const list=document.getElementById('packageList');
+list.innerHTML='';
+if(!packages[category].length){
+list.innerHTML='<div class="card">এই ক্যাটাগরির প্যাকেজ শিগগিরই যোগ করা হবে।</div>';
+window.scrollTo(0,0);return;
 }
-
+packages[category].forEach(item=>{
+const div=document.createElement('div');div.className='card package';
+const info=document.createElement('div');
+const name=document.createElement('b');name.textContent=item[0];
+const price=document.createElement('div');price.className='price';price.textContent=item[1]+'৳';
+info.append(name,price);
+const btn=document.createElement('button');btn.className='buy';btn.textContent='BUY NOW';
+btn.onclick=()=>openOrder(item[0],item[1]);
+div.append(info,btn);list.appendChild(div);
+});
+window.scrollTo(0,0);
+}
 function openOrder(name,price){
- currentPackage=name;
- currentPrice=price;
- hideAll();
-
- document.getElementById('order').classList.remove('hidden');
- document.getElementById('selectedPackage').textContent=name;
- document.getElementById('selectedPrice').textContent=price+'৳';
- document.getElementById('playerID').value='';
- document.getElementById('paymentMethod').value='';
- document.getElementById('trx').value='';
- document.getElementById('orderPaymentNumber').classList.add('hidden');
- window.scrollTo(0,0);
+currentPackage=name;currentPrice=price;hideAll();
+document.getElementById('order').classList.remove('hidden');
+document.getElementById('selectedPackage').textContent=name;
+document.getElementById('selectedPrice').textContent=price+'৳';
+document.getElementById('playerID').value='';
+document.getElementById('paymentMethod').value='';
+document.getElementById('trx').value='';
+document.getElementById('orderPaymentNumber').classList.add('hidden');
+window.scrollTo(0,0);
 }
-
 function showPaymentNumber(form){
- const method=document.getElementById(
-  form==='order'?'paymentMethod':'addMethod'
- ).value;
-
- const box=document.getElementById(
-  form==='order'?'orderPaymentNumber':'addPaymentNumber'
- );
-
- const title=document.getElementById(
-  form==='order'?'orderPaymentTitle':'addPaymentTitle'
- );
-
- const number=document.getElementById(
-  form==='order'?'orderPaymentText':'addPaymentText'
- );
-
- box.classList.add('hidden');
-
- if(method==='bKash'){
-  title.textContent='bKash Personal Number';
-  number.textContent='01865908732';
-  box.classList.remove('hidden');
- }else if(method==='Nagad'){
-  title.textContent='Nagad Personal Number';
-  number.textContent='01627220616';
-  box.classList.remove('hidden');
- }
+const method=document.getElementById(form==='order'?'paymentMethod':'addMethod').value;
+const box=document.getElementById(form==='order'?'orderPaymentNumber':'addPaymentNumber');
+const title=document.getElementById(form==='order'?'orderPaymentTitle':'addPaymentTitle');
+const number=document.getElementById(form==='order'?'orderPaymentText':'addPaymentText');
+box.classList.add('hidden');
+if(method==='bKash'){title.textContent='bKash Personal Number';number.textContent='01865908732';box.classList.remove('hidden')}
+else if(method==='Nagad'){title.textContent='Nagad Personal Number';number.textContent='01627220616';box.classList.remove('hidden')}
 }
-
-function copyNumber(elementID){
- const number=document.getElementById(elementID).textContent;
- if(!number)return;
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(number)
-  .then(()=>alert('নম্বর কপি হয়েছে!'))
-  .catch(()=>fallbackCopy(number));
- }else{
-  fallbackCopy(number);
- }
+function copyNumber(id){
+const number=document.getElementById(id).textContent;
+if(!number)return;
+if(navigator.clipboard&&window.isSecureContext){
+navigator.clipboard.writeText(number).then(()=>alert('নম্বর কপি হয়েছে!')).catch(()=>fallbackCopy(number));
+}else fallbackCopy(number);
 }
-
 function fallbackCopy(number){
- const input=document.createElement('textarea');
- input.value=number;
- document.body.appendChild(input);
- input.select();
- document.execCommand('copy');
- input.remove();
- alert('নম্বর কপি হয়েছে!');
+const input=document.createElement('textarea');input.value=number;document.body.appendChild(input);input.select();document.execCommand('copy');input.remove();alert('নম্বর কপি হয়েছে!');
 }
-
 function submitOrder(){
- const uid=document.getElementById('playerID').value.trim();
- const method=document.getElementById('paymentMethod').value;
- const trx=document.getElementById('trx').value.trim();
-
- if(!uid||!method||!trx){
-  alert('সব তথ্য পূরণ করুন।');
-  return;
- }
-
- alert('ডেমো অর্ডার ফর্ম পূরণ হয়েছে। বাস্তব অর্ডারের জন্য সার্ভার সংযোগ প্রয়োজন।');
+const uid=document.getElementById('playerID').value.trim();
+const method=document.getElementById('paymentMethod').value;
+const trx=document.getElementById('trx').value.trim();
+if(!uid||!method||!trx){alert('সব তথ্য পূরণ করুন।');return}
+alert('ডেমো অর্ডার ফর্ম পূরণ হয়েছে। বাস্তব অর্ডারের জন্য সার্ভার সংযোগ প্রয়োজন।');
 }
-
 function submitAddMoney(){
- const amount=document.getElementById('addAmount').value.trim();
- const method=document.getElementById('addMethod').value;
- const trx=document.getElementById('addTrx').value.trim();
-
- if(!amount||Number(amount)<=0||!method||!trx){
-  alert('সঠিক টাকার পরিমাণ, পেমেন্ট মাধ্যম ও Transaction ID দিন।');
-  return;
- }
-
- alert('ডেমো Add Money Request তৈরি হয়েছে।');
+const amount=document.getElementById('addAmount').value.trim();
+const method=document.getElementById('addMethod').value;
+const trx=document.getElementById('addTrx').value.trim();
+if(!amount||Number(amount)<=0||!method||!trx){alert('সঠিক টাকার পরিমাণ, পেমেন্ট মাধ্যম ও Transaction ID দিন।');return}
+alert('ডেমো Add Money Request তৈরি হয়েছে।');
 }
 </script>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
- getAuth,GoogleAuthProvider,signInWithPopup,
- signOut,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyCv71BSVfjFiG3UDB7I4RWbJzl02XUdsYg",
- authDomain:"maxjo-topup-74296.firebaseapp.com",
- databaseURL:"https://maxjo-topup-74296-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId:"maxjo-topup-74296",
- storageBucket:"maxjo-topup-74296.firebasestorage.app",
- messagingSenderId:"535328022266",
- appId:"1:535328022266:web:5fec9701a85c998e6d7343",
- measurementId:"G-89FGQ78VBV"
+apiKey:"AIzaSyCv71BSVfjFiG3UDB7I4RWbJzl02XUdsYg",
+authDomain:"maxjo-topup-74296.firebaseapp.com",
+databaseURL:"https://maxjo-topup-74296-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"maxjo-topup-74296",
+storageBucket:"maxjo-topup-74296.firebasestorage.app",
+messagingSenderId:"535328022266",
+appId:"1:535328022266:web:5fec9701a85c998e6d7343",
+measurementId:"G-89FGQ78VBV"
 };
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const provider=new GoogleAuthProvider();
-
 const ADMIN_UID="I6sRDQEmv7g9nidLQXExKlxJeyo2";
 
 window.googleLogin=async function(){
- try{
-  await signInWithPopup(auth,provider);
-  alert("Google Login সফল হয়েছে!");
- }catch(error){
-  alert("Google Login Error: "+error.message);
- }
+try{await signInWithRedirect(auth,provider)}
+catch(error){alert("Google Login Error: "+error.message)}
+};
+window.googleLogout=async function(){
+try{await signOut(auth);alert("Logout successful!")}
+catch(error){alert("Logout Error: "+error.message)}
 };
 
-window.googleLogout=async function(){
- try{
-  await signOut(auth);
-  alert("Logout successful!");
- }catch(error){
-  alert("Logout Error: "+error.message);
- }
-};
+getRedirectResult(auth).catch(error=>{
+console.error("Google Redirect Error:",error);
+alert("Google Login Error: "+error.message);
+});
 
 onAuthStateChanged(auth,user=>{
- const name=document.getElementById('userName');
- const email=document.getElementById('userEmail');
- const photo=document.getElementById('userPhoto');
- const login=document.getElementById('loginBtn');
- const logout=document.getElementById('logoutBtn');
- const adminBtn=document.getElementById('adminBtn');
-
- if(user){
-  name.textContent=user.displayName||"User";
-  email.textContent=user.email||"";
-
-  if(user.photoURL){
-   photo.src=user.photoURL;
-   photo.classList.remove('hidden');
-  }else{
-   photo.classList.add('hidden');
-  }
-
-  login.classList.add('hidden');
-  logout.classList.remove('hidden');
-
-  adminBtn.classList.toggle('hidden',user.uid!==ADMIN_UID);
- }else{
-  name.textContent="MAXJO TOPUP Account";
-  email.textContent="Login / Register";
-  photo.classList.add('hidden');
-  login.classList.remove('hidden');
-  logout.classList.add('hidden');
-  adminBtn.classList.add('hidden');
- }
+const name=document.getElementById('userName');
+const email=document.getElementById('userEmail');
+const photo=document.getElementById('userPhoto');
+const login=document.getElementById('loginBtn');
+const logout=document.getElementById('logoutBtn');
+const adminBtn=document.getElementById('adminBtn');
+if(user){
+name.textContent=user.displayName||"User";
+email.textContent=user.email||"";
+if(user.photoURL){photo.src=user.photoURL;photo.classList.remove('hidden')}
+else photo.classList.add('hidden');
+login.classList.add('hidden');
+logout.classList.remove('hidden');
+adminBtn.classList.toggle('hidden',user.uid!==ADMIN_UID);
+}else{
+name.textContent="MAXJO TOPUP Account";
+email.textContent="Login / Register";
+photo.classList.add('hidden');
+login.classList.remove('hidden');
+logout.classList.add('hidden');
+adminBtn.classList.add('hidden');
+}
 });
 </script>
-
 </body>
 </html>
