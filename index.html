@@ -10,7 +10,16 @@
 body{margin:0;background:#090d18;color:#fff;font-family:Arial,sans-serif;padding-bottom:80px}
 header{background:#111a2b;padding:17px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263650}
 .logo{font-size:23px;font-weight:900;color:#35d5ff}
-.google{background:#fff;color:#4285f4;border:0;border-radius:50%;width:36px;height:36px;font-size:22px;font-weight:bold}
+.google{
+background:white;
+border:0;
+border-radius:50%;
+width:40px;
+height:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
 .container{padding:15px;max-width:650px;margin:auto}
 .hero{background:linear-gradient(120deg,#123b67,#16203c);padding:24px;border-radius:15px;margin:15px 0}
 .hero h2{margin:0 0 8px;color:#48dfff}
@@ -44,8 +53,10 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
 
 <header>
  <div class="logo">MAXJO TOPUP</div>
- <button class="google" onclick="googleLogin()">G</button>
-</header>
+ <button class="google" onclick="googleLogin()">
+<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+width="22" height="22" alt="Google">
+</button>
 
 <main class="container">
 
