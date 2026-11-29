@@ -41,7 +41,26 @@ header{
  border-radius:12px;overflow:hidden;cursor:pointer
 }
 .category img{width:100%;height:105px;object-fit:cover}
-.category div{padding:12px;text-align:center;font-weight:bold}
+.category div:not(.category-art){padding:12px;text-align:center;font-weight:bold}
+.category-art{
+ height:105px;padding:8px;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:3px;
+ overflow:hidden
+}
+.category-art span{font-size:42px;line-height:1.2}
+.category-art b{font-size:17px;letter-spacing:2px}
+.category-art small{font-size:10px;color:#fff}
+.weekly-art{
+ background:radial-gradient(circle,#842bff,#250052 65%,#090d18);
+ border-bottom:2px solid #c45cff;
+ text-shadow:0 0 12px #d18cff
+}
+.monthly-art{
+ background:radial-gradient(circle,#ffbd35,#603000 65%,#160900);
+ border-bottom:2px solid #ffbd35;
+ text-shadow:0 0 12px #ffca57
+}
 .card{
  background:#151e30;padding:15px;border-radius:12px;
  margin-bottom:12px;border:1px solid #293a55
@@ -136,30 +155,45 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
 
  <h3 class="section-title">🎮 Top Up Categories</h3>
  <div class="grid">
+
   <div class="category" onclick="showCategory('uid')">
    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500" alt="Diamond">
    <div>💎 UID TOPUP</div>
   </div>
+
   <div class="category" onclick="showCategory('weekly')">
-   <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500" alt="Weekly">
+   <div class="category-art weekly-art">
+    <span>👑</span>
+    <b>WEEKLY PASS</b>
+    <small>PREMIUM MEMBERSHIP</small>
+   </div>
    <div>📅 WEEKLY</div>
   </div>
+
   <div class="category" onclick="showCategory('monthly')">
-   <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=500" alt="Monthly">
+   <div class="category-art monthly-art">
+    <span>🌙</span>
+    <b>MONTHLY PASS</b>
+    <small>GOLDEN MEMBERSHIP</small>
+   </div>
    <div>🌙 MONTHLY</div>
   </div>
+
   <div class="category" onclick="showCategory('level')">
    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500" alt="Level Up">
    <div>🚀 LEVEL UP PASS</div>
   </div>
+
   <div class="category" onclick="showCategory('lite')">
    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500" alt="Weekly Lite">
    <div>⚡ WEEKLY LITE</div>
   </div>
+
   <div class="category" onclick="showCategory('other')">
    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500" alt="Other Services">
    <div>🛠 OTHER SERVICES</div>
   </div>
+
  </div>
 
  <h3 class="section-title">📦 Recent Orders</h3>
@@ -266,11 +300,9 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
 <section id="admin" class="hidden">
  <button class="back" onclick="navigate('profile',null)">← Back</button>
  <h2>⚙️ ADMIN PANEL</h2>
-
  <div class="admin-box">
   <h3>MAXJO TOPUP Admin</h3>
   <p>Admin: nfnirob430@gmail.com</p>
-  <p>Admin UID: I6sRDQEmv7g9nidLQXExKlxJeyo2</p>
   <hr>
   <h3>📦 Order Management</h3>
   <p>অর্ডার পরিচালনার জন্য নিরাপদ Backend প্রয়োজন।</p>
