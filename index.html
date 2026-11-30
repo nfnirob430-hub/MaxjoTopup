@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -255,11 +254,32 @@ function statusCard(data){
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,addDoc,query,where,onSnapshot,serverTimestamp,doc,updateDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+import {
+ getAuth,
+ GoogleAuthProvider,
+ signInWithRedirect,
+ getRedirectResult,
+ setPersistence,
+ browserLocalPersistence,
+ signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ addDoc,
+ query,
+ where,
+ onSnapshot,
+ serverTimestamp,
+ doc,
+ updateDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyCv71BSVfjFi3G3UDB7I4RWbJzl02XUdsYg",
+ apiKey:"AIzaSyCv71BSVfjFiG3UDB7I4RWbJzl02XUdsYg",
  authDomain:"maxjo-topup-74296.firebaseapp.com",
  projectId:"maxjo-topup-74296",
  storageBucket:"maxjo-topup-74296.firebasestorage.app",
@@ -271,24 +291,47 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const provider=new GoogleAuthProvider();
+provider.setCustomParameters({prompt:'select_account'});
+
 const ADMIN_EMAIL="nfnirob430@gmail.com";
 let currentUser=null;
 let unsubscribers=[];
 
+/* MOBILE GOOGLE LOGIN */
 window.googleLogin=async()=>{
- try{await signInWithPopup(auth,provider);}
- catch(e){alert("Google Login Error: "+e.message);}
+ try{
+  await setPersistence(auth,browserLocalPersistence);
+  await signInWithRedirect(auth,provider);
+ }catch(e){
+  alert("Google Login Error: "+e.code+" - "+e.message);
+ }
 };
+
+/* CHECK GOOGLE REDIRECT RESULT */
+getRedirectResult(auth).catch(e=>{
+ alert("Google Login Error: "+e.code+" - "+e.message);
+});
+
 window.googleLogout=async()=>{
- try{await signOut(auth);alert("Logout successful!");}
- catch(e){alert("Logout Error: "+e.message);}
+ try{
+  await signOut(auth);
+  alert("Logout successful!");
+ }catch(e){
+  alert("Logout Error: "+e.message);
+ }
 };
 
 function clearListeners(){
- unsubscribers.forEach(fn=>fn());unsubscribers=[];
+ unsubscribers.forEach(fn=>fn());
+ unsubscribers=[];
 }
+
 function requireLogin(){
- if(!currentUser){alert("আগে Google Login করুন।");window.navigate('profile');return false;}
+ if(!currentUser){
+  alert("আগে Google Login করুন।");
+  window.navigate('profile');
+  return false;
+ }
  return true;
 }
 
@@ -298,73 +341,131 @@ window.submitOrder=async()=>{
  const method=document.getElementById('paymentMethod').value;
  const sender=document.getElementById('orderSender').value.trim();
  const trx=document.getElementById('trx').value.trim();
- if(!uid||!method||!sender||!trx){alert('সব তথ্য পূরণ করুন।');return;}
+
+ if(!uid||!method||!sender||!trx){
+  alert('সব তথ্য পূরণ করুন।');
+  return;
+ }
+
  try{
   await addDoc(collection(db,'Oders'),{
-   authUid:currentUser.uid,email:currentUser.email,
-   package:currentPackage,Uid:uid,price:currentPrice,
-   status:'Pending',paymentMethod:method,
-   senderNumber:sender,transactionId:trx,createdAt:serverTimestamp()
+   authUid:currentUser.uid,
+   email:currentUser.email,
+   package:currentPackage,
+   Uid:uid,
+   price:currentPrice,
+   status:'Pending',
+   paymentMethod:method,
+   senderNumber:sender,
+   transactionId:trx,
+   createdAt:serverTimestamp()
   });
+
   alert('অর্ডার সফলভাবে জমা হয়েছে!');
   document.getElementById('playerID').value='';
   document.getElementById('orderSender').value='';
   document.getElementById('trx').value='';
   window.navigate('orders');
- }catch(e){alert('অর্ডার জমা হয়নি: '+e.message);}
+
+ }catch(e){
+  alert('অর্ডার জমা হয়নি: '+e.message);
+ }
 };
 
 window.submitAddMoney=async()=>{
  if(!requireLogin())return;
+
  const amount=Number(document.getElementById('addAmount').value);
  const method=document.getElementById('addMethod').value;
  const sender=document.getElementById('addSender').value.trim();
  const trx=document.getElementById('addTrx').value.trim();
+
  if(!Number.isFinite(amount)||amount<=0||amount>50000||!method||!sender||!trx){
-  alert('সঠিক পরিমাণ, পেমেন্ট মাধ্যম, নম্বর ও Transaction ID দিন।');return;
+  alert('সঠিক পরিমাণ, পেমেন্ট মাধ্যম, নম্বর ও Transaction ID দিন।');
+  return;
  }
+
  try{
   await addDoc(collection(db,'addMoneyrequests'),{
-   authUid:currentUser.uid,email:currentUser.email,
-   amount,status:'Pending',paymentMethod:method,
-   senderNumber:sender,transactionId:trx,createdAt:serverTimestamp()
+   authUid:currentUser.uid,
+   email:currentUser.email,
+   amount,
+   status:'Pending',
+   paymentMethod:method,
+   senderNumber:sender,
+   transactionId:trx,
+   createdAt:serverTimestamp()
   });
+
   alert('Add Money Request জমা হয়েছে!');
   document.getElementById('addAmount').value='';
   document.getElementById('addSender').value='';
   document.getElementById('addTrx').value='';
- }catch(e){alert('Request জমা হয়নি: '+e.message);}
+
+ }catch(e){
+  alert('Request জমা হয়নি: '+e.message);
+ }
 };
 
 function listenUserData(user){
  const orderQ=query(collection(db,'Oders'),where('authUid','==',user.uid));
+
  unsubscribers.push(onSnapshot(orderQ,snap=>{
   const box=document.getElementById('myOrders');
   const recent=document.getElementById('recentOrders');
-  if(snap.empty){box.innerHTML='<div class="card">এখনো কোনো অর্ডার নেই।</div>';recent.textContent='এখনো কোনো অর্ডার নেই।';return;}
+
+  if(snap.empty){
+   box.innerHTML='<div class="card">এখনো কোনো অর্ডার নেই।</div>';
+   recent.textContent='এখনো কোনো অর্ডার নেই।';
+   return;
+  }
+
   const docs=snap.docs.slice().reverse();
+
   box.innerHTML=docs.map(d=>{
    const x=d.data();
-   return `<div class="card"><b>${safeText(x.package)}</b><p>UID: ${safeText(x.Uid)}</p><p>মূল্য: ${safeText(x.price)}৳</p><p>Status: <span class="status">${safeText(x.status)}</span></p></div>`;
+   return `<div class="card">
+    <b>${safeText(x.package)}</b>
+    <p>UID: ${safeText(x.Uid)}</p>
+    <p>মূল্য: ${safeText(x.price)}৳</p>
+    <p>Status: <span class="status">${safeText(x.status)}</span></p>
+   </div>`;
   }).join('');
+
   recent.innerHTML=statusCard(docs[0].data());
- },e=>{document.getElementById('myOrders').textContent='অর্ডার লোড হয়নি: '+e.message;}));
+
+ },e=>{
+  document.getElementById('myOrders').textContent='অর্ডার লোড হয়নি: '+e.message;
+ }));
 
  const moneyQ=query(collection(db,'addMoneyrequests'),where('authUid','==',user.uid));
+
  unsubscribers.push(onSnapshot(moneyQ,snap=>{
   const box=document.getElementById('myMoneyRequests');
-  if(snap.empty){box.innerHTML='<div class="card">এখনো কোনো Request নেই।</div>';return;}
+
+  if(snap.empty){
+   box.innerHTML='<div class="card">এখনো কোনো Request নেই।</div>';
+   return;
+  }
+
   box.innerHTML=snap.docs.slice().reverse().map(d=>{
    const x=d.data();
-   return `<div class="card"><b>${safeText(x.amount)}৳ Add Money</b><p>Status: <span class="status">${safeText(x.status)}</span></p></div>`;
+   return `<div class="card">
+    <b>${safeText(x.amount)}৳ Add Money</b>
+    <p>Status: <span class="status">${safeText(x.status)}</span></p>
+   </div>`;
   }).join('');
- },e=>{document.getElementById('myMoneyRequests').textContent='লোড হয়নি: '+e.message;}));
+
+ },e=>{
+  document.getElementById('myMoneyRequests').textContent='লোড হয়নি: '+e.message;
+ }));
 }
 
 function adminCard(id,data,type){
  const statusOptions=type==='order'
  ?['Pending','Processing','Completed','Rejected']
  :['Pending','Approved','Rejected'];
+
  return `<div class="card">
  <b>${safeText(type==='order'?data.package:data.amount+'৳ Add Money')}</b>
  <p>Email: ${safeText(data.email)}</p>
@@ -379,34 +480,49 @@ function adminCard(id,data,type){
 
 function listenAdmin(){
  const orderQ=collection(db,'Oders');
+
  unsubscribers.push(onSnapshot(orderQ,snap=>{
   const box=document.getElementById('adminOrders');
   box.innerHTML=snap.empty?'<div class="card">কোনো Order নেই।</div>':
    snap.docs.slice().reverse().map(d=>adminCard(d.id,d.data(),'order')).join('');
- },e=>{document.getElementById('adminOrders').textContent='Error: '+e.message;}));
+ },e=>{
+  document.getElementById('adminOrders').textContent='Error: '+e.message;
+ }));
 
  const moneyQ=collection(db,'addMoneyrequests');
+
  unsubscribers.push(onSnapshot(moneyQ,snap=>{
   const box=document.getElementById('adminMoney');
   box.innerHTML=snap.empty?'<div class="card">কোনো Request নেই।</div>':
    snap.docs.slice().reverse().map(d=>adminCard(d.id,d.data(),'money')).join('');
- },e=>{document.getElementById('adminMoney').textContent='Error: '+e.message;}));
+ },e=>{
+  document.getElementById('adminMoney').textContent='Error: '+e.message;
+ }));
 }
 
 window.changeStatus=async(type,id)=>{
- if(!window.isAdmin){alert('Admin access নেই।');return;}
+ if(!window.isAdmin){
+  alert('Admin access নেই।');
+  return;
+ }
+
  const select=document.getElementById(`status-${type}-${id}`);
  if(!select)return;
+
  const collectionName=type==='order'?'Oders':'addMoneyrequests';
+
  try{
   await updateDoc(doc(db,collectionName,id),{status:select.value});
   alert('Status Update হয়েছে।');
- }catch(e){alert('Update হয়নি: '+e.message);}
+ }catch(e){
+  alert('Update হয়নি: '+e.message);
+ }
 };
 
 onAuthStateChanged(auth,user=>{
  clearListeners();
  currentUser=user;
+
  window.isAdmin=!!(user&&user.email===ADMIN_EMAIL&&user.emailVerified);
 
  const name=document.getElementById('userName');
@@ -419,18 +535,35 @@ onAuthStateChanged(auth,user=>{
  if(user){
   name.textContent=user.displayName||'User';
   email.textContent=user.email||'';
-  if(user.photoURL){photo.src=user.photoURL;photo.classList.remove('hidden');}
-  else photo.classList.add('hidden');
-  login.classList.add('hidden');logout.classList.remove('hidden');
+
+  if(user.photoURL){
+   photo.src=user.photoURL;
+   photo.classList.remove('hidden');
+  }else{
+   photo.classList.add('hidden');
+  }
+
+  login.classList.add('hidden');
+  logout.classList.remove('hidden');
+
   listenUserData(user);
-  if(window.isAdmin){admin.classList.remove('hidden');listenAdmin();}
-  else admin.classList.add('hidden');
+
+  if(window.isAdmin){
+   admin.classList.remove('hidden');
+   listenAdmin();
+  }else{
+   admin.classList.add('hidden');
+  }
+
  }else{
   name.textContent='MAXJO TOPUP Account';
   email.textContent='Login / Register';
   photo.classList.add('hidden');
-  login.classList.remove('hidden');logout.classList.add('hidden');
+
+  login.classList.remove('hidden');
+  logout.classList.add('hidden');
   admin.classList.add('hidden');
+
   document.getElementById('myOrders').innerHTML='<div class="card">Login করুন।</div>';
   document.getElementById('myMoneyRequests').innerHTML='<div class="card">Login করুন।</div>';
   document.getElementById('recentOrders').textContent='Login করে অর্ডার করুন।';
