@@ -40,6 +40,16 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
 .status{padding:5px 9px;border-radius:6px;background:#293a55;color:#55dcff;font-size:12px}
 .small{font-size:12px;color:#9aabc2}
 .admin-btn{background:#a34bd8;color:white;border:0;border-radius:8px;padding:10px;width:100%;margin-top:10px}
+
+/* HOME PROFILE + WALLET */
+.home-account{display:flex;align-items:center;gap:12px;background:#111a2b;border:1px solid #293a55;padding:12px;border-radius:13px;margin:15px 0}
+.home-account-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #35d5ff}
+.home-account-info{flex:1;min-width:0}
+.home-account-name{font-weight:bold;overflow-wrap:anywhere}
+.home-account-email{font-size:11px;color:#9aabc2;margin-top:4px;overflow-wrap:anywhere}
+.wallet-box{background:#0d2630;border:1px solid #176b66;border-radius:10px;padding:10px 12px;text-align:center;min-width:105px}
+.wallet-label{font-size:11px;color:#42e4bd}
+.wallet-amount{font-size:21px;font-weight:bold;color:#42e4bd;margin-top:5px}
 </style>
 </head>
 <body>
@@ -54,6 +64,20 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
 <main class="container">
 
 <section id="home">
+  <!-- Google profile photo and wallet balance -->
+  <div class="home-account">
+    <img id="homeUserPhoto" class="home-account-photo hidden" alt="Profile">
+    <div id="homeDefaultPhoto" class="home-account-photo" style="background:#263a55;display:flex;align-items:center;justify-content:center;font-size:24px">👤</div>
+    <div class="home-account-info">
+      <div class="home-account-name" id="homeUserName">MAXJO TOPUP</div>
+      <div class="home-account-email" id="homeUserEmail">Google Login করুন</div>
+    </div>
+    <div class="wallet-box">
+      <div class="wallet-label">💰 MY BALANCE</div>
+      <div class="wallet-amount" id="homeBalance">৳0.00</div>
+    </div>
+  </div>
+
   <div class="hero">
     <h2>MAXJO TOPUP</h2>
     <p>Fast & Trusted Gaming Top Up Service</p>
@@ -148,6 +172,10 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
     <img id="userPhoto" class="hidden" alt="Profile photo">
     <h3 id="userName">MAXJO TOPUP Account</h3>
     <p id="userEmail">Login / Register</p>
+    <div class="wallet-box" style="margin:15px auto;max-width:180px">
+      <div class="wallet-label">💰 MY BALANCE</div>
+      <div class="wallet-amount" id="profileBalance">৳0.00</div>
+    </div>
     <button class="buy" id="loginBtn" onclick="googleLogin()">Login with Google</button>
     <button class="back hidden" id="logoutBtn" onclick="googleLogout()">Logout</button>
     <button class="admin-btn hidden" id="adminOpen" onclick="navigate('admin')">⚙ ADMIN PANEL</button>
@@ -198,29 +226,44 @@ function navigate(page,button){
  if(button)button.classList.add('active');
 }
 function goHome(){
- hideAll();document.getElementById('home').classList.remove('hidden');
+ hideAll();
+ document.getElementById('home').classList.remove('hidden');
  document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
  document.querySelector('.bottom button').classList.add('active');
 }
 function showCategory(category){
- hideAll();document.getElementById('products').classList.remove('hidden');
+ hideAll();
+ document.getElementById('products').classList.remove('hidden');
  document.getElementById('categoryTitle').textContent=titles[category];
- const list=document.getElementById('packageList');list.innerHTML='';
- if(!packages[category].length){list.innerHTML='<div class="card">এই ক্যাটাগরির প্যাকেজ শিগগিরই যোগ করা হবে।</div>';return;}
+ const list=document.getElementById('packageList');
+ list.innerHTML='';
+ if(!packages[category].length){
+  list.innerHTML='<div class="card">এই ক্যাটাগরির প্যাকেজ শিগগিরই যোগ করা হবে।</div>';
+  return;
+ }
  packages[category].forEach(item=>{
-  const div=document.createElement('div');div.className='card package';
+  const div=document.createElement('div');
+  div.className='card package';
   const info=document.createElement('div');
-  const name=document.createElement('b');name.textContent=item[0];
-  const price=document.createElement('div');price.className='price';price.textContent=item[1]+'৳';
+  const name=document.createElement('b');
+  name.textContent=item[0];
+  const price=document.createElement('div');
+  price.className='price';
+  price.textContent=item[1]+'৳';
   info.append(name,price);
-  const btn=document.createElement('button');btn.className='buy';btn.textContent='BUY NOW';
+  const btn=document.createElement('button');
+  btn.className='buy';
+  btn.textContent='BUY NOW';
   btn.onclick=()=>openOrder(item[0],item[1]);
-  div.append(info,btn);list.appendChild(div);
+  div.append(info,btn);
+  list.appendChild(div);
  });
 }
 function openOrder(name,price){
- currentPackage=name;currentPrice=price;
- hideAll();document.getElementById('order').classList.remove('hidden');
+ currentPackage=name;
+ currentPrice=price;
+ hideAll();
+ document.getElementById('order').classList.remove('hidden');
  document.getElementById('selectedPackage').textContent=name;
  document.getElementById('selectedPrice').textContent=price+'৳';
  ['playerID','paymentMethod','orderSender','trx'].forEach(id=>document.getElementById(id).value='');
@@ -233,8 +276,16 @@ function showPaymentNumber(form){
  const title=document.getElementById(isOrder?'orderPaymentTitle':'addPaymentTitle');
  const number=document.getElementById(isOrder?'orderPaymentText':'addPaymentText');
  box.classList.add('hidden');
- if(method==='bKash'){title.textContent='bKash Personal Number';number.textContent='01865908732';box.classList.remove('hidden');}
- if(method==='Nagad'){title.textContent='Nagad Personal Number';number.textContent='01627220616';box.classList.remove('hidden');}
+ if(method==='bKash'){
+  title.textContent='bKash Personal Number';
+  number.textContent='01865908732';
+  box.classList.remove('hidden');
+ }
+ if(method==='Nagad'){
+  title.textContent='Nagad Personal Number';
+  number.textContent='01627220616';
+  box.classList.remove('hidden');
+ }
 }
 function copyNumber(id){
  const value=document.getElementById(id).textContent;
@@ -243,10 +294,17 @@ function copyNumber(id){
  }else fallbackCopy(value);
 }
 function fallbackCopy(value){
- const input=document.createElement('textarea');input.value=value;document.body.appendChild(input);
- input.select();document.execCommand('copy');input.remove();alert('নম্বর কপি হয়েছে!');
+ const input=document.createElement('textarea');
+ input.value=value;
+ document.body.appendChild(input);
+ input.select();
+ document.execCommand('copy');
+ input.remove();
+ alert('নম্বর কপি হয়েছে!');
 }
-function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeText(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 function statusCard(data){
  return `<div class="card"><b>${safeText(data.package||'Add Money')}</b><p>${safeText(data.price??data.amount)}৳</p><p class="small">Status: <span class="status">${safeText(data.status)}</span></p></div>`;
 }
@@ -275,7 +333,10 @@ import {
  onSnapshot,
  serverTimestamp,
  doc,
- updateDoc
+ updateDoc,
+ getDoc,
+ setDoc,
+ runTransaction
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig={
@@ -297,7 +358,7 @@ const ADMIN_EMAIL="nfnirob430@gmail.com";
 let currentUser=null;
 let unsubscribers=[];
 
-/* MOBILE GOOGLE LOGIN */
+/* GOOGLE LOGIN */
 window.googleLogin=async()=>{
  try{
   await setPersistence(auth,browserLocalPersistence);
@@ -307,7 +368,6 @@ window.googleLogin=async()=>{
  }
 };
 
-/* CHECK GOOGLE REDIRECT RESULT */
 getRedirectResult(auth).catch(e=>{
  alert("Google Login Error: "+e.code+" - "+e.message);
 });
@@ -335,8 +395,54 @@ function requireLogin(){
  return true;
 }
 
+/* WALLET BALANCE DISPLAY */
+function showBalance(amount){
+ const safeAmount=Number(amount)||0;
+ const formatted='৳'+safeAmount.toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById('homeBalance').textContent=formatted;
+ document.getElementById('profileBalance').textContent=formatted;
+}
+
+/* CREATE WALLET IF IT DOES NOT EXIST + LISTEN FOR BALANCE */
+async function setupWallet(user){
+ const walletRef=doc(db,'users',user.uid);
+
+ try{
+  const walletSnap=await getDoc(walletRef);
+
+  if(!walletSnap.exists()){
+   await setDoc(walletRef,{
+    uid:user.uid,
+    email:user.email||'',
+    balance:0,
+    createdAt:serverTimestamp(),
+    updatedAt:serverTimestamp()
+   });
+  }
+ }catch(e){
+  console.error('Wallet setup error:',e);
+  alert('Wallet তৈরি/লোড হয়নি। Firebase Rules পরীক্ষা করুন: '+e.message);
+ }
+
+ const stop=onSnapshot(walletRef,snap=>{
+  if(snap.exists()){
+   showBalance(snap.data().balance||0);
+  }else{
+   showBalance(0);
+  }
+ },e=>{
+  console.error('Wallet listener error:',e);
+  document.getElementById('homeBalance').textContent='লোড হয়নি';
+  document.getElementById('profileBalance').textContent='লোড হয়নি';
+ });
+
+ unsubscribers.push(stop);
+}
+
+/* SUBMIT ORDER */
 window.submitOrder=async()=>{
  if(!requireLogin())return;
+
  const uid=document.getElementById('playerID').value.trim();
  const method=document.getElementById('paymentMethod').value;
  const sender=document.getElementById('orderSender').value.trim();
@@ -372,6 +478,7 @@ window.submitOrder=async()=>{
  }
 };
 
+/* SUBMIT ADD MONEY REQUEST */
 window.submitAddMoney=async()=>{
  if(!requireLogin())return;
 
@@ -407,6 +514,7 @@ window.submitAddMoney=async()=>{
  }
 };
 
+/* USER ORDERS + ADD MONEY REQUESTS */
 function listenUserData(user){
  const orderQ=query(collection(db,'Oders'),where('authUid','==',user.uid));
 
@@ -461,6 +569,7 @@ function listenUserData(user){
  }));
 }
 
+/* ADMIN REQUEST CARDS */
 function adminCard(id,data,type){
  const statusOptions=type==='order'
  ?['Pending','Processing','Completed','Rejected']
@@ -478,6 +587,7 @@ function adminCard(id,data,type){
  </div>`;
 }
 
+/* ADMIN LIVE DATA */
 function listenAdmin(){
  const orderQ=collection(db,'Oders');
 
@@ -500,6 +610,9 @@ function listenAdmin(){
  }));
 }
 
+/* UPDATE STATUS
+   Add Money approval credits wallet once only.
+*/
 window.changeStatus=async(type,id)=>{
  if(!window.isAdmin){
   alert('Admin access নেই।');
@@ -509,20 +622,88 @@ window.changeStatus=async(type,id)=>{
  const select=document.getElementById(`status-${type}-${id}`);
  if(!select)return;
 
- const collectionName=type==='order'?'Oders':'addMoneyrequests';
+ const newStatus=select.value;
 
  try{
-  await updateDoc(doc(db,collectionName,id),{status:select.value});
-  alert('Status Update হয়েছে।');
+  if(type==='order'){
+   await updateDoc(doc(db,'Oders',id),{status:newStatus});
+   alert('Order Status Update হয়েছে।');
+   return;
+  }
+
+  const requestRef=doc(db,'addMoneyrequests',id);
+
+  await runTransaction(db,async(transaction)=>{
+   const requestSnap=await transaction.get(requestRef);
+
+   if(!requestSnap.exists()){
+    throw new Error('এই Add Money Request পাওয়া যায়নি।');
+   }
+
+   const requestData=requestSnap.data();
+
+   if(requestData.status!=='Pending'){
+    throw new Error('এই Request আগে থেকেই '+requestData.status+' হয়েছে। আবার টাকা যোগ করা যাবে না।');
+   }
+
+   if(newStatus==='Pending'){
+    throw new Error('Pending Status-এ কোনো পরিবর্তন করা হয়নি।');
+   }
+
+   if(newStatus==='Approved'){
+    const amount=Number(requestData.amount);
+    const targetUid=requestData.authUid;
+
+    if(!targetUid||!Number.isFinite(amount)||amount<=0){
+     throw new Error('Request-এর UID বা Amount সঠিক নয়।');
+    }
+
+    const walletRef=doc(db,'users',targetUid);
+    const walletSnap=await transaction.get(walletRef);
+
+    if(!walletSnap.exists()){
+     throw new Error('User Wallet পাওয়া যায়নি। আগে ওই User-কে Login করতে হবে।');
+    }
+
+    const oldBalance=Number(walletSnap.data().balance)||0;
+
+    transaction.update(walletRef,{
+     balance:oldBalance+amount,
+     updatedAt:serverTimestamp()
+    });
+
+    transaction.update(requestRef,{
+     status:'Approved',
+     approvedAt:serverTimestamp(),
+     approvedBy:currentUser.email
+    });
+
+   }else if(newStatus==='Rejected'){
+    transaction.update(requestRef,{
+     status:'Rejected',
+     rejectedAt:serverTimestamp(),
+     rejectedBy:currentUser.email
+    });
+   }else{
+    throw new Error('Invalid Add Money Status');
+   }
+  });
+
+  if(newStatus==='Approved'){
+   alert('Approved হয়েছে। User-এর Wallet-এ টাকা যোগ হয়েছে।');
+  }else{
+   alert('Add Money Request Rejected হয়েছে।');
+  }
+
  }catch(e){
-  alert('Update হয়নি: '+e.message);
+  alert('Status Update হয়নি: '+e.message);
  }
 };
 
-onAuthStateChanged(auth,user=>{
+/* AUTH STATE */
+onAuthStateChanged(auth,async user=>{
  clearListeners();
  currentUser=user;
-
  window.isAdmin=!!(user&&user.email===ADMIN_EMAIL&&user.emailVerified);
 
  const name=document.getElementById('userName');
@@ -532,19 +713,35 @@ onAuthStateChanged(auth,user=>{
  const logout=document.getElementById('logoutBtn');
  const admin=document.getElementById('adminOpen');
 
+ const homePhoto=document.getElementById('homeUserPhoto');
+ const homeDefault=document.getElementById('homeDefaultPhoto');
+ const homeName=document.getElementById('homeUserName');
+ const homeEmail=document.getElementById('homeUserEmail');
+
  if(user){
   name.textContent=user.displayName||'User';
   email.textContent=user.email||'';
 
+  homeName.textContent=user.displayName||'User';
+  homeEmail.textContent=user.email||'';
+
   if(user.photoURL){
    photo.src=user.photoURL;
    photo.classList.remove('hidden');
+   homePhoto.src=user.photoURL;
+   homePhoto.classList.remove('hidden');
+   homeDefault.classList.add('hidden');
   }else{
    photo.classList.add('hidden');
+   homePhoto.classList.add('hidden');
+   homeDefault.classList.remove('hidden');
   }
 
   login.classList.add('hidden');
   logout.classList.remove('hidden');
+
+  showBalance(0);
+  await setupWallet(user);
 
   listenUserData(user);
 
@@ -560,6 +757,13 @@ onAuthStateChanged(auth,user=>{
   email.textContent='Login / Register';
   photo.classList.add('hidden');
 
+  homeName.textContent='MAXJO TOPUP';
+  homeEmail.textContent='Google Login করুন';
+  homePhoto.classList.add('hidden');
+  homeDefault.classList.remove('hidden');
+
+  showBalance(0);
+
   login.classList.remove('hidden');
   logout.classList.add('hidden');
   admin.classList.add('hidden');
@@ -569,6 +773,9 @@ onAuthStateChanged(auth,user=>{
   document.getElementById('recentOrders').textContent='Login করে অর্ডার করুন।';
  }
 });
+
+/* Make navigation available to Firebase module */
+window.navigate=navigate;
 </script>
 </body>
 </html>
