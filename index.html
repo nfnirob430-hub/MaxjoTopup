@@ -50,17 +50,54 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
 .wallet-box{background:#0d2630;border:1px solid #176b66;border-radius:10px;padding:10px 12px;text-align:center;min-width:105px}
 .wallet-label{font-size:11px;color:#42e4bd}
 .wallet-amount{font-size:21px;font-weight:bold;color:#42e4bd;margin-top:5px}
-.wheel-card{background:linear-gradient(145deg,#171b3d,#101a2c);border:1px solid #5145a5;border-radius:18px;padding:18px;text-align:center}
-.wheel-wrap{position:relative;width:min(300px,85vw);height:min(300px,85vw);margin:18px auto}
-#wheel{width:100%;height:100%;border-radius:50%;border:7px solid #9c83ff;box-shadow:0 0 22px #754cff;transition:transform 5s cubic-bezier(.12,.75,.12,1)}
-.pointer{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:2;color:#ffdf55;font-size:35px;text-shadow:0 2px 8px #000}
-.spin-btn{background:linear-gradient(90deg,#8b43ff,#16bde9);color:#fff;border:0;border-radius:30px;padding:14px 35px;font-weight:bold;font-size:17px}
-.offer-result{background:#0d2630;border:1px solid #42e4bd;padding:15px;border-radius:12px;margin-top:15px}
+
+/* FREE FIRE STYLE SPIN WHEEL */
+.wheel-card{
+background:radial-gradient(circle at top,#452018 0%,#17101a 45%,#090d18 100%);
+border:2px solid #ff512f;border-radius:18px;padding:17px;text-align:center;
+box-shadow:0 0 20px #ff3b1840,inset 0 0 25px #ff5a1c20;
+overflow:hidden
+}
+.wheel-heading{
+font-size:22px;font-weight:1000;color:#ffdb46;
+text-shadow:2px 3px 0 #9b160c,0 0 12px #ff4b22;
+margin:5px 0
+}
+.wheel-subtitle{color:#ffd8c1;font-size:13px}
+.wheel-wrap{
+position:relative;width:min(310px,84vw);height:min(310px,84vw);
+margin:22px auto 18px;border-radius:50%;
+padding:5px;background:linear-gradient(135deg,#fff17a,#ff4a16,#a90000,#ffb72e);
+box-shadow:0 0 12px #ff6a1a,0 0 28px #ff2b18
+}
+#wheel{
+width:100%;height:100%;border-radius:50%;border:5px solid #ffda65;
+box-shadow:inset 0 0 15px #000,0 0 15px #ffae27;
+transition:transform 5s cubic-bezier(.12,.75,.12,1)
+}
+.pointer{
+position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+z-index:3;color:#fff000;font-size:38px;
+text-shadow:0 3px 5px #000,0 0 12px #ff3b18
+}
+.spin-btn{
+background:linear-gradient(180deg,#ffcf36,#ff4a18 55%,#a90000);
+color:#fff;border:3px solid #ffe68b;border-radius:30px;
+padding:14px 38px;font-weight:1000;font-size:19px;
+text-shadow:1px 2px 2px #610000;
+box-shadow:0 5px 0 #720d08,0 0 18px #ff4b20
+}
+.spin-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #720d08}
+.offer-result{background:linear-gradient(120deg,#25130d,#17253c);border:1px solid #ff9d32;padding:15px;border-radius:12px;margin-top:15px;color:#ffe6a8}
 .sold{color:#ff7777;font-weight:bold}
 .offer-tap{width:100%;text-align:left;background:#0d2630;border:1px solid #42e4bd;color:#fff;padding:14px;border-radius:10px}
 .subcategory{background:#151e30;border:1px solid #293a55;border-radius:12px;padding:20px;text-align:center;cursor:pointer}
-.odds{font-size:12px;color:#c4d0e2;line-height:1.8;margin-top:10px}
-@media(max-width:360px){.home-account{gap:7px;padding:8px}.wallet-box{min-width:88px}.wallet-amount{font-size:17px}}
+.spin-flame{color:#ff8c32;font-weight:bold;letter-spacing:2px;margin:8px 0}
+@media(max-width:360px){
+.home-account{gap:7px;padding:8px}
+.wallet-box{min-width:88px}
+.wallet-amount{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -96,28 +133,24 @@ footer{text-align:center;color:#8291a8;padding:25px;font-size:13px}
 
 <div class="notice" id="notice">24 HOURS ACTIVE — আমাদের সার্ভিস ২৪ ঘণ্টা চালু থাকে।</div>
 
-<h3 class="section-title">🎁 Lucky Offer Spin</h3>
+<h3 class="section-title">🔥 MAXJO LUCKY SPIN</h3>
 <div class="wheel-card">
-<p>একবার Spin করে আপনার Offer Pack নিন!</p>
+<div class="wheel-heading">🔥 LUCKY SPIN 🔥</div>
+<div class="spin-flame">WIN YOUR SPECIAL OFFER</div>
+<p class="wheel-subtitle">একবার Spin করে আপনার Offer Pack নিন!</p>
 <div class="wheel-wrap">
 <div class="pointer">▼</div>
 <canvas id="wheel" width="600" height="600"></canvas>
 </div>
 <button class="spin-btn" id="spinButton" onclick="spinWheel()">🎡 SPIN NOW</button>
-<div id="spinMessage" class="small" style="margin-top:12px">Spin করতে Google Login করুন।</div>
-<div class="odds">
-Weekly — ৭০%<br>
-Special Weekly — ১০%<br>
-Monthly — ১০%<br>
-Special Monthly — ১০%
-</div>
+<div id="spinMessage" class="small" style="margin-top:15px">Spin করতে Google Login করুন।</div>
 <div id="spinResult"></div>
 </div>
 
-<h3 class="section-title">🎁 My Offer Pack</h3>
+<h3 class="section-title">🎁 MY OFFER PACK</h3>
 <div id="myOffer" class="card">Google Login করুন।</div>
 
-<h3 class="section-title">🎮 Top Up Categories</h3>
+<h3 class="section-title">🎮 TOP UP CATEGORIES</h3>
 <div class="grid">
 <div class="category" onclick="showCategory('diamonds')">
 <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500" alt="">
@@ -133,7 +166,7 @@ Special Monthly — ১০%
 </div>
 </div>
 
-<h3 class="section-title">📦 Recent Orders</h3>
+<h3 class="section-title">📦 RECENT ORDERS</h3>
 <div id="recentOrders" class="card">লগইন করে অর্ডার করুন।</div>
 </section>
 
@@ -168,7 +201,7 @@ Special Monthly — ১০%
 <input id="orderSender" placeholder="আপনার পেমেন্ট নম্বর">
 <h3 class="form-title">Transaction ID</h3>
 <input id="trx" placeholder="Transaction ID লিখুন">
-<button class="buy" onclick="submitOrder()">অর্ডার জমা দিন</button>
+<button class="buy" id="submitOrderBtn" onclick="submitOrder()">অর্ডার জমা দিন</button>
 </div>
 </section>
 
@@ -228,6 +261,7 @@ Special Monthly — ১০%
 <h3>🎁 Spin & Claim History</h3>
 <div id="adminSpins"></div>
 </section>
+
 </main>
 
 <footer>© 2026 MAXJO TOPUP | All Rights Reserved</footer>
@@ -292,32 +326,47 @@ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('activ
 if(button)button.classList.add('active');
 }
 
-function goHome(){navigate('home',document.querySelector('.bottom button'))}
+function goHome(){
+navigate('home',document.querySelector('.bottom button'));
+}
 
 function renderPackages(items){
 const list=document.getElementById('packageList');
 list.innerHTML='';
-if(!items.length){list.innerHTML='<div class="card">এই ক্যাটাগরির প্যাকেজ শিগগিরই যোগ করা হবে।</div>';return;}
-const grid=document.createElement('div');grid.className='package-grid';
+if(!items.length){
+list.innerHTML='<div class="card">এই ক্যাটাগরির প্যাকেজ শিগগিরই যোগ করা হবে।</div>';
+return;
+}
+const grid=document.createElement('div');
+grid.className='package-grid';
 items.forEach(item=>{
-const div=document.createElement('div');div.className='package';
-const name=document.createElement('b');name.textContent=item[0];
-const price=document.createElement('div');price.className='price';price.textContent=item[1]+'৳';
-const btn=document.createElement('button');btn.className='buy';btn.textContent='BUY NOW';
+const div=document.createElement('div');
+div.className='package';
+const name=document.createElement('b');
+name.textContent=item[0];
+const price=document.createElement('div');
+price.className='price';
+price.textContent=item[1]+'৳';
+const btn=document.createElement('button');
+btn.className='buy';
+btn.textContent='BUY NOW';
 btn.onclick=()=>openOrder(item[0],item[1]);
-div.append(name,price,btn);grid.appendChild(div);
+div.append(name,price,btn);
+grid.appendChild(div);
 });
 list.appendChild(grid);
 }
 
-function showCategory(cat){
-hideAll();document.getElementById('products').classList.remove('hidden');
+function showCategory(){
+hideAll();
+document.getElementById('products').classList.remove('hidden');
 document.getElementById('categoryTitle').textContent='💎 DIAMOND TOP UP';
 renderPackages(packages.diamonds);
 }
 
 function showMembership(){
-hideAll();document.getElementById('products').classList.remove('hidden');
+hideAll();
+document.getElementById('products').classList.remove('hidden');
 document.getElementById('categoryTitle').textContent='📅 MEMBERSHIP';
 document.getElementById('packageList').innerHTML=`
 <div class="grid">
@@ -331,35 +380,53 @@ document.getElementById('packageList').innerHTML=`
 }
 
 function showMembershipType(type){
-hideAll();document.getElementById('products').classList.remove('hidden');
+hideAll();
+document.getElementById('products').classList.remove('hidden');
 document.getElementById('categoryTitle').textContent=type==='weeklyMembership'?'📅 WEEKLY MEMBERSHIP':'🌙 MONTHLY MEMBERSHIP';
 const list=document.getElementById('packageList');
 list.innerHTML='<button class="back" onclick="showMembership()">← Membership</button>';
-const grid=document.createElement('div');grid.className='package-grid';
+const grid=document.createElement('div');
+grid.className='package-grid';
 packages[type].forEach(item=>{
-const div=document.createElement('div');div.className='package';
-const name=document.createElement('b');name.textContent=item[0];
-const price=document.createElement('div');price.className='price';price.textContent=item[1]+'৳';
-const btn=document.createElement('button');btn.className='buy';btn.textContent='BUY NOW';
+const div=document.createElement('div');
+div.className='package';
+const name=document.createElement('b');
+name.textContent=item[0];
+const price=document.createElement('div');
+price.className='price';
+price.textContent=item[1]+'৳';
+const btn=document.createElement('button');
+btn.className='buy';
+btn.textContent='BUY NOW';
 btn.onclick=()=>openOrder(item[0],item[1]);
-div.append(name,price,btn);grid.appendChild(div);
+div.append(name,price,btn);
+grid.appendChild(div);
 });
 list.appendChild(grid);
 }
 
 function showLite(){
-hideAll();document.getElementById('products').classList.remove('hidden');
+hideAll();
+document.getElementById('products').classList.remove('hidden');
 document.getElementById('categoryTitle').textContent='⚡ WEEKLY LITE';
 renderPackages(packages.lite);
 }
 
 function openOrder(name,price){
-if(!window.currentUser){alert('আগে Google Login করুন।');navigate('profile');return;}
-currentPackage=name;currentPrice=price;
-hideAll();document.getElementById('order').classList.remove('hidden');
+if(!window.currentUser){
+alert('আগে Google Login করুন।');
+navigate('profile');
+return;
+}
+currentPackage=name;
+currentPrice=Number(price);
+hideAll();
+document.getElementById('order').classList.remove('hidden');
 document.getElementById('selectedPackage').textContent=name;
 document.getElementById('selectedPrice').textContent=price+'৳';
-['playerID','paymentMethod','orderSender','trx'].forEach(id=>document.getElementById(id).value='');
+['playerID','paymentMethod','orderSender','trx'].forEach(id=>{
+document.getElementById(id).value='';
+});
 document.getElementById('orderPaymentNumber').classList.add('hidden');
 }
 
@@ -379,11 +446,15 @@ function copyNumber(id){
 const value=document.getElementById(id).textContent;
 if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(value).then(()=>alert('নম্বর কপি হয়েছে!')).catch(()=>alert('কপি করা যায়নি'));
-}else{alert('আপনার ব্রাউজারে Copy সুবিধা চালু নেই।');}
+}else{
+alert('আপনার ব্রাউজারে Copy সুবিধা চালু নেই।');
+}
 }
 
 function safeText(v){
-return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+return String(v??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
 }
 
 function showBalance(n){
@@ -423,24 +494,36 @@ window.currentUser=null;
 window.isAdmin=false;
 
 window.googleLogin=async()=>{
-try{await signInWithPopup(auth,provider);}
-catch(e){
+try{
+await signInWithPopup(auth,provider);
+}catch(e){
 if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){
-try{await signInWithRedirect(auth,provider);}catch(err){alert('Login Error: '+err.message);}
-}else{alert('Google Login Error: '+e.message);}
+try{await signInWithRedirect(auth,provider);}
+catch(err){alert('Login Error: '+err.message);}
+}else{
+alert('Google Login Error: '+e.message);
+}
 }
 };
 
 getRedirectResult(auth).catch(e=>alert(e.message));
 
 window.googleLogout=async()=>{
-await signOut(auth);goHome();
+await signOut(auth);
+goHome();
 };
 
-function clearListeners(){unsubs.forEach(f=>f());unsubs=[];}
+function clearListeners(){
+unsubs.forEach(f=>f());
+unsubs=[];
+}
 
 function requireLogin(){
-if(!currentUser){alert('আগে Google Login করুন।');navigate('profile');return false;}
+if(!currentUser){
+alert('আগে Google Login করুন।');
+navigate('profile');
+return false;
+}
 return true;
 }
 
@@ -448,17 +531,22 @@ async function setupWallet(user){
 const ref=doc(db,'users',user.uid);
 const snap=await getDoc(ref);
 if(!snap.exists()){
-await setDoc(ref,{uid:user.uid,email:user.email||'',balance:0,createdAt:serverTimestamp()});
+await setDoc(ref,{
+uid:user.uid,email:user.email||'',balance:0,createdAt:serverTimestamp()
+});
 }
-unsubs.push(onSnapshot(ref,s=>showBalance(s.exists()?s.data().balance:0),e=>console.error(e)));
+unsubs.push(onSnapshot(ref,s=>{
+showBalance(s.exists()?s.data().balance:0);
+},e=>console.error(e)));
 }
 
-/* অফারের দাম ও সম্ভাবনা */
+/* Spin offer prices and weighted chances.
+   Wheel artwork shows price only; probability is not displayed. */
 const prizes=[
-{name:'Weekly',price:145,color:'#6435bc',weight:70},
-{name:'Special Weekly',price:140,color:'#087fae',weight:10},
-{name:'Monthly',price:760,color:'#b33c8d',weight:10},
-{name:'Special Monthly',price:750,color:'#b77922',weight:10}
+{name:'Weekly',price:145,weight:90,color:'#087bd5',textColor:'#ffffff'},
+{name:'Special Weekly',price:140,weight:3.33,color:'#8b20d4',textColor:'#ffffff'},
+{name:'Monthly',price:760,weight:3.33,color:'#159b45',textColor:'#ffffff'},
+{name:'Special Monthly',price:750,weight:3.34,color:'#e87516',textColor:'#ffffff'}
 ];
 
 const canvas=document.getElementById('wheel');
@@ -467,29 +555,66 @@ const ctx=canvas.getContext('2d');
 function drawWheel(){
 const cx=300,cy=300,r=285;
 ctx.clearRect(0,0,600,600);
-let angle=-Math.PI/2;
-prizes.forEach(p=>{
-const slice=Math.PI*2*p.weight/100;
-const start=angle,end=angle+slice;
-ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
-ctx.fillStyle=p.color;ctx.fill();
-ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();
+const names=prizes;
+const colors=names.map(p=>p.color);
+const labels=names.map(p=>p.name);
+const prices=names.map(p=>p.price);
+
+for(let i=0;i<4;i++){
+const start=-Math.PI/2+i*Math.PI/2;
+const end=start+Math.PI/2;
+
+ctx.beginPath();
+ctx.moveTo(cx,cy);
+ctx.arc(cx,cy,r,start,end);
+ctx.closePath();
+ctx.fillStyle=colors[i];
+ctx.fill();
+ctx.strokeStyle='#ffe58a';
+ctx.lineWidth=7;
+ctx.stroke();
+
 ctx.save();
 ctx.translate(cx,cy);
-ctx.rotate(start+slice/2);
-ctx.textAlign='right';ctx.fillStyle='#fff';
-ctx.font='bold 24px Arial';
-ctx.fillText(p.name,245,8);
-ctx.font='bold 22px Arial';
-ctx.fillText(p.price+'৳',245,38);
+ctx.rotate(start+Math.PI/4);
+ctx.textAlign='center';
+ctx.fillStyle='#ffffff';
+ctx.shadowColor='#000000';
+ctx.shadowBlur=8;
+ctx.font='bold 25px Arial';
+ctx.fillText(labels[i],175, -8);
+ctx.fillStyle='#fff16a';
+ctx.font='bold 31px Arial';
+ctx.fillText(prices[i]+'৳',175,30);
 ctx.restore();
-angle=end;
-});
-ctx.beginPath();ctx.arc(cx,cy,48,0,Math.PI*2);
-ctx.fillStyle='#10182a';ctx.fill();
-ctx.strokeStyle='#ffe16b';ctx.lineWidth=7;ctx.stroke();
-ctx.fillStyle='#ffe16b';ctx.font='bold 22px Arial';
-ctx.textAlign='center';ctx.fillText('MAXJO',cx,cy+7);
+}
+
+/* Golden outer ring */
+ctx.beginPath();
+ctx.arc(cx,cy,290,0,Math.PI*2);
+ctx.strokeStyle='#ffb52e';
+ctx.lineWidth=12;
+ctx.stroke();
+
+/* Center button */
+const gradient=ctx.createRadialGradient(cx-10,cy-15,5,cx,cy,70);
+gradient.addColorStop(0,'#ffb34a');
+gradient.addColorStop(.55,'#ed321c');
+gradient.addColorStop(1,'#8f0909');
+ctx.beginPath();
+ctx.arc(cx,cy,66,0,Math.PI*2);
+ctx.fillStyle=gradient;
+ctx.fill();
+ctx.strokeStyle='#ffe58a';
+ctx.lineWidth=9;
+ctx.stroke();
+ctx.fillStyle='#ffffff';
+ctx.font='bold 24px Arial';
+ctx.textAlign='center';
+ctx.shadowColor='#000';
+ctx.shadowBlur=5;
+ctx.fillText('SPIN',cx,cy+9);
+ctx.shadowBlur=0;
 }
 drawWheel();
 
@@ -504,6 +629,7 @@ return 0;
 
 async function loadOffer(){
 if(!currentUser)return;
+
 const ref=doc(db,'spinOffers',currentUser.uid);
 const snap=await getDoc(ref);
 const box=document.getElementById('myOffer');
@@ -511,43 +637,50 @@ const btn=document.getElementById('spinButton');
 
 if(!snap.exists()){
 box.textContent='এখনো কোনো Offer নেওয়া হয়নি।';
-btn.disabled=false;btn.textContent='🎡 SPIN NOW';
+btn.disabled=false;
+btn.textContent='🎡 SPIN NOW';
 document.getElementById('spinMessage').textContent='আপনি একবার Spin করতে পারবেন।';
 return;
 }
 
 const d=snap.data();
-btn.disabled=true;btn.textContent='SPIN USED';
+btn.disabled=true;
+btn.textContent='SPIN USED';
 
 if(d.claimed){
-box.innerHTML='<b>'+safeText(d.offerName)+'</b><p class="sold">SOLD OUT — এই অফার দিয়ে অর্ডার সম্পন্ন হয়েছে</p>';
+box.innerHTML='<b>'+safeText(d.offerName)+'</b><p class="sold">SOLD OUT — এই অফার দিয়ে অর্ডার সম্পন্ন হয়েছে।</p>';
 }else if(d.orderPending){
 box.innerHTML='<b>'+safeText(d.offerName)+'</b><p class="small">আপনার Offer Order Pending / Processing অবস্থায় আছে।</p>';
 }else{
-box.innerHTML='<button class="offer-tap" id="claimButton"><b>🎉 '+safeText(d.offerName)+'</b><p>বিশেষ মূল্য: '+safeText(d.price)+'৳</p><span class="small">এখানে চাপ দিয়ে এই Offer অর্ডার করুন →</span></button>';
-document.getElementById('claimButton').onclick=()=>openOrder(d.offerName,Number(d.price));
+box.innerHTML=
+'<button class="offer-tap" id="claimButton">'+
+'<b>🎉 '+safeText(d.offerName)+'</b>'+
+'<p>বিশেষ মূল্য: '+safeText(d.price)+'৳</p>'+
+'<span class="small">এখানে চাপ দিয়ে এই Offer অর্ডার করুন →</span>'+
+'</button>';
+document.getElementById('claimButton').onclick=()=>{
+openOrder(d.offerName,Number(d.price));
+};
 }
 document.getElementById('spinMessage').textContent='আপনার Offer নির্ধারিত হয়েছে।';
 }
 
 window.spinWheel=async()=>{
 if(!requireLogin()||spinning)return;
+
 const btn=document.getElementById('spinButton');
-btn.disabled=true;spinning=true;
+btn.disabled=true;
+spinning=true;
 
 try{
 const ref=doc(db,'spinOffers',currentUser.uid);
 const index=choosePrize();
 const prize=prizes[index];
 
-let totalBefore=0;
-for(let i=0;i<index;i++)totalBefore+=prizes[i].weight;
-const centerAngle=-90+(totalBefore+prize.weight/2)*3.6;
-const finalAngle=(( -90-centerAngle)%360+360)%360;
-
 await runTransaction(db,async t=>{
 const old=await t.get(ref);
 if(old.exists())throw Error('আপনি ইতিমধ্যে Spin করেছেন।');
+
 t.set(ref,{
 uid:currentUser.uid,
 email:currentUser.email||'',
@@ -559,11 +692,19 @@ createdAt:serverTimestamp()
 });
 });
 
+const segmentAngle=90;
+const centerAngle=-90+(index*segmentAngle)+(segmentAngle/2);
+const finalAngle=(( -90-centerAngle)%360+360)%360;
+
 wheelRotation+=360*6+finalAngle;
 canvas.style.transform='rotate('+wheelRotation+'deg)';
+
 await new Promise(resolve=>setTimeout(resolve,5200));
 
-document.getElementById('spinResult').innerHTML='<div class="offer-result">🎉 আপনার Offer: <b>'+safeText(prize.name)+'</b> — '+prize.price+'৳</div>';
+document.getElementById('spinResult').innerHTML=
+'<div class="offer-result">🎉 আপনার Offer: <b>'+
+safeText(prize.name)+'</b> — '+prize.price+'৳</div>';
+
 await loadOffer();
 }catch(e){
 alert('Spin হয়নি: '+e.message);
@@ -575,73 +716,118 @@ spinning=false;
 
 window.submitOrder=async()=>{
 if(!requireLogin())return;
+
 const playerUid=document.getElementById('playerID').value.trim();
 const method=document.getElementById('paymentMethod').value;
 const sender=document.getElementById('orderSender').value.trim();
 const trx=document.getElementById('trx').value.trim();
 
-if(!playerUid||!method||!sender||!trx||!currentPackage){alert('সব তথ্য পূরণ করুন।');return;}
+if(!playerUid||!method||!sender||!trx||!currentPackage){
+alert('সব তথ্য পূরণ করুন।');
+return;
+}
+
+const submitBtn=document.getElementById('submitOrderBtn');
+submitBtn.disabled=true;
 
 const isOffer=prizes.some(p=>p.name===currentPackage);
+
 try{
 if(isOffer){
 const offerRef=doc(db,'spinOffers',currentUser.uid);
+
 await runTransaction(db,async t=>{
 const offerSnap=await t.get(offerRef);
 if(!offerSnap.exists())throw Error('আপনার Offer পাওয়া যায়নি।');
+
 const offer=offerSnap.data();
 if(offer.claimed)throw Error('এই Offer SOLD OUT।');
 if(offer.orderPending)throw Error('আপনার Offer Order আগে থেকেই Pending / Processing আছে।');
-if(offer.offerName!==currentPackage||Number(offer.price)!==Number(currentPrice))throw Error('Offer তথ্য মেলেনি।');
+if(offer.offerName!==currentPackage||Number(offer.price)!==Number(currentPrice)){
+throw Error('Offer তথ্য মেলেনি।');
+}
 
 const orderRef=doc(collection(db,'Oders'));
 t.set(orderRef,{
-authUid:currentUser.uid,email:currentUser.email||'',
-package:currentPackage,Uid:playerUid,price:currentPrice,
-status:'Pending',paymentMethod:method,senderNumber:sender,
-transactionId:trx,createdAt:serverTimestamp(),offerOrder:true
+authUid:currentUser.uid,
+email:currentUser.email||'',
+package:currentPackage,
+Uid:playerUid,
+price:currentPrice,
+status:'Pending',
+paymentMethod:method,
+senderNumber:sender,
+transactionId:trx,
+createdAt:serverTimestamp(),
+offerOrder:true
 });
 t.update(offerRef,{orderPending:true,orderId:orderRef.id});
 });
 }else{
 await addDoc(collection(db,'Oders'),{
-authUid:currentUser.uid,email:currentUser.email||'',
-package:currentPackage,Uid:playerUid,price:currentPrice,
-status:'Pending',paymentMethod:method,senderNumber:sender,
-transactionId:trx,createdAt:serverTimestamp(),offerOrder:false
+authUid:currentUser.uid,
+email:currentUser.email||'',
+package:currentPackage,
+Uid:playerUid,
+price:currentPrice,
+status:'Pending',
+paymentMethod:method,
+senderNumber:sender,
+transactionId:trx,
+createdAt:serverTimestamp(),
+offerOrder:false
 });
 }
+
 alert('অর্ডার জমা হয়েছে!');
 await loadOffer();
 navigate('orders');
-}catch(e){alert('অর্ডার জমা হয়নি: '+e.message);}
+}catch(e){
+alert('অর্ডার জমা হয়নি: '+e.message);
+}finally{
+submitBtn.disabled=false;
+}
 };
 
 window.submitAddMoney=async()=>{
 if(!requireLogin())return;
+
 const amount=Number(document.getElementById('addAmount').value);
 const method=document.getElementById('addMethod').value;
 const sender=document.getElementById('addSender').value.trim();
 const trx=document.getElementById('addTrx').value.trim();
 
 if(!Number.isFinite(amount)||amount<=0||amount>50000||!method||!sender||!trx){
-alert('সঠিক তথ্য দিন।');return;
+alert('সঠিক তথ্য দিন।');
+return;
 }
+
 try{
 await addDoc(collection(db,'addMoneyrequests'),{
-authUid:currentUser.uid,email:currentUser.email||'',
-amount,status:'Pending',paymentMethod:method,
-senderNumber:sender,transactionId:trx,createdAt:serverTimestamp()
+authUid:currentUser.uid,
+email:currentUser.email||'',
+amount,
+status:'Pending',
+paymentMethod:method,
+senderNumber:sender,
+transactionId:trx,
+createdAt:serverTimestamp()
 });
+
 alert('Add Money Request জমা হয়েছে!');
 document.getElementById('addAmount').value='';
 document.getElementById('addSender').value='';
 document.getElementById('addTrx').value='';
-}catch(e){alert('Request জমা হয়নি: '+e.message);}
+}catch(e){
+alert('Request জমা হয়নি: '+e.message);
+}
 };
 
 function adminCard(id,d,type){
-const opts=type==='order'?['Pending','Processing','Completed','Rejected']:['Pending','Approved','Rejected'];
+const opts=type==='order'
+?['Pending','Processing','Completed','Rejected']
+:['Pending','Approved','Rejected'];
+
 return `<div class="card">
 <b>${safeText(d.package||d.amount+'৳ Add Money')}</b>
 <p>${safeText(d.email)}</p>
@@ -649,97 +835,176 @@ return `<div class="card">
 <p>Payment: ${safeText(d.paymentMethod||'')} — ${safeText(d.senderNumber||'')}</p>
 <p>TRX: ${safeText(d.transactionId)}</p>
 <p>Status: ${safeText(d.status)}</p>
-<select id="st-${type}-${id}">${opts.map(s=>`<option ${s===d.status?'selected':''}>${s}</option>`).join('')}</select>
+<select id="st-${type}-${id}">
+${opts.map(s=>`<option ${s===d.status?'selected':''}>${s}</option>`).join('')}
+</select>
 <button class="buy" onclick="changeStatus('${type}','${id}')">Update</button>
 </div>`;
 }
 
 function listenUser(user){
-unsubs.push(onSnapshot(query(collection(db,'Oders'),where('authUid','==',user.uid)),s=>{
+unsubs.push(onSnapshot(
+query(collection(db,'Oders'),where('authUid','==',user.uid)),
+s=>{
 const arr=s.docs.map(x=>({id:x.id,...x.data()})).reverse();
-document.getElementById('myOrders').innerHTML=arr.length
-?arr.map(x=>`<div class="card"><b>${safeText(x.package)}</b><p>UID: ${safeText(x.Uid)}</p><p>${safeText(x.price)}৳ — ${safeText(x.status)}</p></div>`).join('')
-:'<div class="card">কোনো Order নেই।</div>';
-document.getElementById('recentOrders').textContent=arr.length?arr[0].package+' — '+arr[0].status:'এখনো কোনো Order নেই।';
-}));
 
-unsubs.push(onSnapshot(query(collection(db,'addMoneyrequests'),where('authUid','==',user.uid)),s=>{
-document.getElementById('myMoneyRequests').innerHTML=s.docs.map(x=>`<div class="card">${safeText(x.data().amount)}৳ — ${safeText(x.data().status)}</div>`).join('')||'কোনো Request নেই।';
-}));
+document.getElementById('myOrders').innerHTML=arr.length
+?arr.map(x=>`<div class="card">
+<b>${safeText(x.package)}</b>
+<p>UID: ${safeText(x.Uid)}</p>
+<p>${safeText(x.price)}৳ — ${safeText(x.status)}</p>
+</div>`).join('')
+:'<div class="card">কোনো Order নেই।</div>';
+
+document.getElementById('recentOrders').textContent=arr.length
+?arr[0].package+' — '+arr[0].status
+:'এখনো কোনো Order নেই।';
+}
+));
+
+unsubs.push(onSnapshot(
+query(collection(db,'addMoneyrequests'),where('authUid','==',user.uid)),
+s=>{
+document.getElementById('myMoneyRequests').innerHTML=
+s.docs.map(x=>`<div class="card">${safeText(x.data().amount)}৳ — ${safeText(x.data().status)}</div>`).join('')
+||'কোনো Request নেই।';
+}
+));
 }
 
 function listenAdmin(){
 unsubs.push(onSnapshot(collection(db,'Oders'),s=>{
-document.getElementById('adminOrders').innerHTML=s.docs.map(x=>adminCard(x.id,x.data(),'order')).join('')||'কোনো Order নেই।';
+document.getElementById('adminOrders').innerHTML=
+s.docs.map(x=>adminCard(x.id,x.data(),'order')).join('')
+||'কোনো Order নেই।';
 }));
+
 unsubs.push(onSnapshot(collection(db,'addMoneyrequests'),s=>{
-document.getElementById('adminMoney').innerHTML=s.docs.map(x=>adminCard(x.id,x.data(),'money')).join('')||'কোনো Request নেই।';
+document.getElementById('adminMoney').innerHTML=
+s.docs.map(x=>adminCard(x.id,x.data(),'money')).join('')
+||'কোনো Request নেই।';
 }));
+
 unsubs.push(onSnapshot(collection(db,'spinOffers'),s=>{
 document.getElementById('adminSpins').innerHTML=s.docs.map(x=>{
 const d=x.data();
 const status=d.claimed?'SOLD OUT':d.orderPending?'Order Pending / Processing':'Available';
-return `<div class="card"><b>${safeText(d.email)}</b><p>Offer: ${safeText(d.offerName)} — ${safeText(d.price)}৳</p><p>Status: ${status}</p></div>`;
+
+return `<div class="card">
+<b>${safeText(d.email)}</b>
+<p>Offer: ${safeText(d.offerName)} — ${safeText(d.price)}৳</p>
+<p>Status: ${status}</p>
+</div>`;
 }).join('')||'কোনো Spin নেই।';
 }));
 }
 
 window.changeStatus=async(type,id)=>{
 if(!window.isAdmin)return alert('Admin access নেই');
+
 const status=document.getElementById('st-'+type+'-'+id).value;
+
 try{
 if(type==='order'){
 const orderRef=doc(db,'Oders',id);
+
 await runTransaction(db,async t=>{
 const freshOrder=await t.get(orderRef);
 if(!freshOrder.exists())throw Error('Order পাওয়া যায়নি।');
+
 const order=freshOrder.data();
-if(['Completed','Rejected'].includes(order.status))throw Error('এই Order আগেই Final হয়েছে।');
-let offerRef=null,offerSnap=null;
+if(['Completed','Rejected'].includes(order.status)){
+throw Error('এই Order আগেই Final হয়েছে।');
+}
+
+let offerRef=null;
+let offerSnap=null;
+
 if(order.offerOrder===true){
 offerRef=doc(db,'spinOffers',order.authUid);
 offerSnap=await t.get(offerRef);
 }
-if(!['Pending','Processing','Completed','Rejected'].includes(status))throw Error('Invalid status');
+
+if(!['Pending','Processing','Completed','Rejected'].includes(status)){
+throw Error('Invalid status');
+}
+
 t.update(orderRef,{status});
+
 if(offerRef&&offerSnap&&offerSnap.exists()){
 const offer=offerSnap.data();
+
 if(offer.orderId===id){
 if(status==='Completed'){
-t.update(offerRef,{claimed:true,orderPending:false,claimedAt:serverTimestamp()});
+t.update(offerRef,{
+claimed:true,
+orderPending:false,
+claimedAt:serverTimestamp()
+});
 }else if(status==='Rejected'){
-t.update(offerRef,{claimed:false,orderPending:false,orderId:null});
+t.update(offerRef,{
+claimed:false,
+orderPending:false,
+orderId:null
+});
 }else{
-t.update(offerRef,{claimed:false,orderPending:true});
+t.update(offerRef,{
+claimed:false,
+orderPending:true
+});
 }
 }
 }
 });
-alert(status==='Completed'?'Order Completed হয়েছে। Offer SOLD OUT!':status==='Rejected'?'Order Rejected হয়েছে। Offer আবার Available.':'Order Status Update হয়েছে।');
+
+alert(status==='Completed'
+?'Order Completed হয়েছে। Offer SOLD OUT!'
+:status==='Rejected'
+?'Order Rejected হয়েছে। Offer আবার Available.'
+:'Order Status Update হয়েছে।');
+
 await loadOffer();
 return;
 }
 
 const ref=doc(db,'addMoneyrequests',id);
+
 await runTransaction(db,async t=>{
 const s=await t.get(ref);
-if(!s.exists()||s.data().status!=='Pending')throw Error('Request আর Pending নেই');
+if(!s.exists()||s.data().status!=='Pending'){
+throw Error('Request আর Pending নেই');
+}
+
 const d=s.data();
-if(!['Approved','Rejected'].includes(status))throw Error('Invalid status');
+
+if(!['Approved','Rejected'].includes(status)){
+throw Error('Invalid status');
+}
+
 if(status==='Approved'){
 const walletRef=doc(db,'users',d.authUid);
 const wallet=await t.get(walletRef);
+
 if(!wallet.exists())throw Error('Wallet নেই');
-t.update(walletRef,{balance:(Number(wallet.data().balance)||0)+Number(d.amount)});
+
+t.update(walletRef,{
+balance:(Number(wallet.data().balance)||0)+Number(d.amount)
+});
 }
+
 t.update(ref,{status});
 });
+
 alert('Request '+status+' হয়েছে');
-}catch(e){alert('Update হয়নি: '+e.message);}
+
+}catch(e){
+alert('Update হয়নি: '+e.message);
+}
 };
 
 onAuthStateChanged(auth,async user=>{
 clearListeners();
+
 currentUser=user;
 window.currentUser=user;
 window.isAdmin=!!(user&&user.email===ADMIN_EMAIL&&user.emailVerified);
@@ -756,7 +1021,12 @@ document.getElementById('userPhoto').classList.remove('hidden');
 document.getElementById('homeUserPhoto').src=user.photoURL;
 document.getElementById('homeUserPhoto').classList.remove('hidden');
 document.getElementById('homeDefaultPhoto').classList.add('hidden');
+}else{
+document.getElementById('userPhoto').classList.add('hidden');
+document.getElementById('homeUserPhoto').classList.add('hidden');
+document.getElementById('homeDefaultPhoto').classList.remove('hidden');
 }
+
 document.getElementById('loginBtn').classList.add('hidden');
 document.getElementById('logoutBtn').classList.remove('hidden');
 
@@ -766,11 +1036,15 @@ listenAdmin();
 }else{
 document.getElementById('adminOpen').classList.add('hidden');
 }
+
 try{
 await setupWallet(user);
 listenUser(user);
 await loadOffer();
-}catch(e){console.error(e);alert('Firebase data load error: '+e.message);}
+}catch(e){
+console.error(e);
+alert('Firebase data load error: '+e.message);
+}
 }else{
 document.getElementById('userName').textContent='MAXJO TOPUP Account';
 document.getElementById('userEmail').textContent='Login / Register';
@@ -786,7 +1060,9 @@ document.getElementById('myOffer').textContent='Google Login করুন';
 document.getElementById('myOrders').textContent='Login করুন';
 document.getElementById('myMoneyRequests').textContent='Login করুন';
 document.getElementById('spinButton').disabled=true;
+document.getElementById('spinButton').textContent='🎡 SPIN NOW';
 document.getElementById('spinMessage').textContent='Spin করতে Google Login করুন।';
+document.getElementById('spinResult').innerHTML='';
 showBalance(0);
 }
 });
@@ -795,6 +1071,7 @@ const notices=[
 '24 HOURS ACTIVE — আমাদের সার্ভিস ২৪ ঘণ্টা চালু থাকে।',
 '18+ AGE NOTICE — অভিভাবকের অনুমতি নিয়ে ব্যবহার করুন।'
 ];
+
 let ni=0;
 setInterval(()=>{
 ni=(ni+1)%notices.length;
