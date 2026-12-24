@@ -127,6 +127,29 @@ footer{color:#8c7e9e}
 #mobilePaymentPage .card,#paymentDetailsPage .card{border-radius:17px}
 @media(max-width:360px){.brand-lockup img{height:34px;max-width:105px}.logo{font-size:17px}}
 
+
+/* GOJO-style My Orders cards */
+.order-card{background:#fff;border:1px solid #e8e4ef;border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 3px 12px #33205b0a;color:#252334}
+.order-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+.order-heading{display:flex;align-items:center;gap:10px;min-width:0}
+.order-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:#fff0f7;color:#b33d83;display:grid;place-items:center;font-size:23px}
+.order-number{font-size:18px;font-weight:800;overflow-wrap:anywhere}
+.order-status{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:30px;font-size:13px;font-weight:800;white-space:nowrap}
+.order-status.pending{background:#fff3d8;color:#9a6500}
+.order-status.processing{background:#eee5ff;color:#6932bb}
+.order-status.completed{background:#dcf8e9;color:#21804b}
+.order-status.rejected{background:#ffe4e4;color:#b52c36}
+.order-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:15px;border-bottom:1px solid #e9e6ed;margin-bottom:12px}
+.order-date{display:flex;gap:9px;align-items:center;min-width:0}
+.order-date-icon{width:38px;height:38px;flex:0 0 38px;border:1px solid #eee8f5;border-radius:12px;display:grid;place-items:center;color:#8050c3;font-size:17px}
+.order-date-label{font-size:11px;color:#5e5b67;margin-bottom:4px}
+.order-date-value{font-size:13px;font-weight:700;color:#292633}
+.order-date-time{font-size:11px;color:#898591;margin-top:3px}
+.order-detail{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}
+.order-detail .key{color:#85818c;display:flex;align-items:center;gap:9px}
+.order-detail .value{font-weight:700;text-align:right;overflow-wrap:anywhere;color:#24212c}
+@media(max-width:390px){.order-card{padding:13px}.order-top{align-items:flex-start;flex-wrap:wrap}.order-status{font-size:12px;padding:7px 10px}.order-number{font-size:16px}.order-date{gap:6px}.order-date-icon{width:32px;height:32px;flex-basis:32px}.order-detail{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -694,7 +717,7 @@ t.set(orderRef,{
 authUid:currentUser.uid,email:currentUser.email||'',
 package:currentPackage,Uid:playerUid,price:currentPrice,status:'Pending',
 paymentMethod:'Wallet',senderNumber:'Wallet',transactionId:'WALLET PAYMENT',
-createdAt:serverTimestamp(),offerOrder:isOffer
+createdAt:serverTimestamp(),updatedAt:serverTimestamp(),offerOrder:isOffer
 });
 if(isOffer)t.update(offerRef,{orderPending:true,orderId:orderRef.id});
 });
@@ -712,7 +735,7 @@ t.set(orderRef,{
 authUid:currentUser.uid,email:currentUser.email||'',
 package:currentPackage,Uid:playerUid,price:currentPrice,status:'Pending',
 paymentMethod:method,senderNumber:sender,transactionId:trx,
-createdAt:serverTimestamp(),offerOrder:true
+createdAt:serverTimestamp(),updatedAt:serverTimestamp(),offerOrder:true
 });
 t.update(offerRef,{orderPending:true,orderId:orderRef.id});
 });
@@ -721,7 +744,7 @@ await addDoc(collection(db,'Oders'),{
 authUid:currentUser.uid,email:currentUser.email||'',
 package:currentPackage,Uid:playerUid,price:currentPrice,status:'Pending',
 paymentMethod:method,senderNumber:sender,transactionId:trx,
-createdAt:serverTimestamp(),offerOrder:false
+createdAt:serverTimestamp(),updatedAt:serverTimestamp(),offerOrder:false
 });
 }
 alert(method==='Wallet'?'Wallet থেকে ৳'+currentPrice+' কেটে অর্ডার জমা হয়েছে!':'আপনার '+method+' অর্ডার Pending হয়েছে। Admin পেমেন্ট যাচাই করবেন।');
@@ -762,10 +785,42 @@ return `<div class="card">
 <button class="buy" onclick="changeStatus('${type}','${id}')">Update</button>
 </div>`;
 }
+function orderDateParts(value){
+try{
+const d=value&&typeof value.toDate==='function'?value.toDate():value instanceof Date?value:value?new Date(value):null;
+if(!d||isNaN(d.getTime()))return {date:'অপেক্ষমাণ',time:'—'};
+return {date:d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'}).replaceAll('/','-'),time:d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+}catch(e){return {date:'অপেক্ষমাণ',time:'—'}}
+}
+function orderStatusClass(status){
+const v=String(status||'Pending').toLowerCase();
+return v==='completed'?'completed':v==='processing'?'processing':v==='rejected'?'rejected':'pending';
+}
 function listenUser(user){
 unsubs.push(onSnapshot(query(collection(db,'Oders'),where('authUid','==',user.uid)),s=>{
-const arr=s.docs.map(x=>({id:x.id,...x.data()})).reverse();
-document.getElementById('myOrders').innerHTML=arr.length?arr.map(x=>`<div class="card"><b>${safeText(x.package)}</b><p>UID: ${safeText(x.Uid)}</p><p>${safeText(x.price)}৳ — ${safeText(x.status)}</p><p>Payment: ${safeText(x.paymentMethod)}</p></div>`).join(''):'<div class="card">কোনো Order নেই।</div>';
+const arr=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>{
+const ta=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0;
+const tb=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;
+return tb-ta;
+});
+document.getElementById('myOrders').innerHTML=arr.length?arr.map(x=>{
+const created=orderDateParts(x.createdAt),updated=orderDateParts(x.updatedAt||x.createdAt);
+const status=x.status||'Pending';
+const statusLabel=status==='Pending'?'⏳ Pending':status==='Processing'?'↻ Processing':status==='Completed'?'✓ Completed':status==='Rejected'?'✕ Rejected':safeText(status);
+return `<div class="order-card">
+<div class="order-top">
+<div class="order-heading"><div class="order-icon">⬡</div><div class="order-number">Order #${safeText(x.orderNumber||x.id.slice(-5).toUpperCase())}</div></div>
+<span class="order-status ${orderStatusClass(status)}">${statusLabel}</span>
+</div>
+<div class="order-dates">
+<div class="order-date"><div class="order-date-icon">▣</div><div><div class="order-date-label">Order Date</div><div class="order-date-value">${created.date}</div><div class="order-date-time">${created.time}</div></div></div>
+<div class="order-date"><div class="order-date-icon">↻</div><div><div class="order-date-label">Updated</div><div class="order-date-value">${updated.date}</div><div class="order-date-time">${updated.time}</div></div></div>
+</div>
+<div class="order-detail"><span class="key">⬡ Package</span><span class="value">${safeText(x.package||'—')}</span></div>
+<div class="order-detail"><span class="key">▤ Total Price</span><span class="value">৳${safeText(x.price)}</span></div>
+<div class="order-detail"><span class="key">♙ Player ID</span><span class="value">${safeText(x.Uid||'—')}</span></div>
+</div>`;
+}).join(''):'<div class="card">কোনো Order নেই।</div>';
 document.getElementById('recentOrders').textContent=arr.length?arr[0].package+' — '+arr[0].status:'এখনো কোনো Order নেই।';
 }));
 unsubs.push(onSnapshot(query(collection(db,'addMoneyrequests'),where('authUid','==',user.uid)),s=>{
@@ -801,7 +856,7 @@ if(['Completed','Rejected'].includes(order.status))throw Error('এই Order আ
 let offerRef=null,offerSnap=null;
 if(order.offerOrder===true){offerRef=doc(db,'spinOffers',order.authUid);offerSnap=await t.get(offerRef)}
 if(!['Pending','Processing','Completed','Rejected'].includes(status))throw Error('Invalid status');
-t.update(orderRef,{status});
+t.update(orderRef,{status,updatedAt:serverTimestamp()});
 if(offerRef&&offerSnap&&offerSnap.exists()){
 const offer=offerSnap.data();
 if(offer.orderId===id){
