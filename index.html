@@ -112,6 +112,19 @@ footer{color:#8c7e9e}
 .whatsapp-float{bottom:150px;background:#20b85a;font-size:15px;border:2px solid #fff}
 #order .card,#addmoney .card{border-radius:16px}
 .wheel-card{color:#fff}
+/* Payment flow */
+.payment-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.payment-choice{background:#fff;border:2px solid #dfcdfa;border-radius:16px;min-height:126px;padding:14px 8px;color:#51258d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-weight:800;box-shadow:0 4px 12px #7138c815}
+.payment-choice.selected{border:3px solid #7836d2;background:#f5edff;box-shadow:0 0 0 3px #eadcff}
+.wallet-symbol{font-size:42px;line-height:1}
+.mobile-logos{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-size:19px;font-weight:900}
+.bkash-word{color:#d71969}.nagad-word{color:#e63820}.logo-divider{height:42px;width:2px;background:#b58ae8}
+.pay-head{background:linear-gradient(110deg,#6e2bc8,#9d59e8);color:white;text-align:center;border-radius:14px;padding:13px;font-weight:900;font-size:20px}
+.pay-amount{background:#f1e8ff;border:1px solid #ddc9ff;border-radius:14px;padding:15px;text-align:center;margin:12px 0;color:#4d287f}
+.pay-amount strong{display:block;font-size:32px;color:#7138c8;margin-top:5px}
+.send-money-note{background:#fff0f6;border:1px solid #ffc4dc;color:#c2185b;border-radius:12px;padding:12px;text-align:center;font-weight:800;margin:12px 0}
+.instruction-box{background:#f5efff;border:1px solid #ddc9ff;border-radius:12px;padding:13px;color:#43236d;line-height:1.8}
+#mobilePaymentPage .card,#paymentDetailsPage .card{border-radius:17px}
 @media(max-width:360px){.brand-lockup img{height:34px;max-width:105px}.logo{font-size:17px}}
 
 </style>
@@ -196,37 +209,55 @@ footer{color:#8c7e9e}
 <div class="card">
 <p>প্যাকেজ: <b id="selectedPackage"></b></p>
 <p>মূল্য: <b class="price" id="selectedPrice"></b></p>
-<h3 class="form-title">Player UID</h3>
-<input id="playerID" placeholder="আপনার Player UID লিখুন">
-<h3 class="form-title">পেমেন্ট মাধ্যম</h3>
-<select id="paymentMethod" onchange="showPaymentNumber('order')">
-<option value="">পেমেন্ট মাধ্যম নির্বাচন করুন</option>
-<option value="bKash">bKash</option>
-<option value="Nagad">Nagad</option>
-<option value="Wallet">💰 Wallet</option>
-</select>
-
-<div id="orderPaymentNumber" class="hidden">
-<p id="orderPaymentTitle"></p>
-<div class="payrow">
-<b id="orderPaymentText"></b>
-<button class="copy" onclick="copyNumber('orderPaymentText')">Copy</button>
+<h3 class="form-title">Account Info — Player UID</h3>
+<input id="playerID" placeholder="আপনার Player UID লিখুন" inputmode="numeric">
+<h3 class="form-title">Select Payment Option</h3>
+<div class="payment-choice-grid">
+<button type="button" class="payment-choice" id="walletChoice" onclick="chooseOrderPayment('Wallet')">
+<span class="wallet-symbol">👛</span><span>Wallet Pay</span><small id="walletChoiceBalance">Balance: ৳0.00</small>
+</button>
+<button type="button" class="payment-choice" id="mobileChoice" onclick="chooseOrderPayment('Mobile Banking')">
+<span class="mobile-logos"><span class="bkash-word">bKash</span><i class="logo-divider"></i><span class="nagad-word">নগদ</span></span><span>Mobile Banking</span><small>bKash / Nagad</small>
+</button>
 </div>
-</div>
-
+<input id="paymentMethod" type="hidden" value="">
 <div id="walletPaymentInfo" class="wallet-pay-info hidden">
-💰 আপনার Wallet Balance
+💰 MAXJO TOPUP Wallet Balance
 <h2 id="orderWalletBalance">৳0.00</h2>
 <p id="walletAfterText" class="small"></p>
 </div>
-
-<div id="manualPaymentFields">
-<h3 class="form-title">যে নম্বর থেকে টাকা পাঠিয়েছেন</h3>
-<input id="orderSender" placeholder="আপনার পেমেন্ট নম্বর">
-<h3 class="form-title">Transaction ID</h3>
-<input id="trx" placeholder="Transaction ID লিখুন">
+<button class="buy" id="buyNowBtn" onclick="continueCheckout()">Buy Now</button>
 </div>
-<button class="buy" id="submitOrderBtn" onclick="submitOrder()">অর্ডার জমা দিন</button>
+</section>
+
+<section id="mobilePaymentPage" class="hidden">
+<button class="back" onclick="backToOrder()">← Back</button>
+<h2>Mobile Banking</h2>
+<div class="card">
+<div class="pay-head">Select Payment Method</div>
+<p style="text-align:center">পেমেন্ট করার জন্য bKash অথবা Nagad সিলেক্ট করুন</p>
+<div class="payment-choice-grid">
+<button type="button" class="payment-choice" onclick="openPaymentDetails('bKash')"><span class="bkash-word" style="font-size:27px">bKash</span><small>Send Money</small></button>
+<button type="button" class="payment-choice" onclick="openPaymentDetails('Nagad')"><span class="nagad-word" style="font-size:27px">নগদ</span><small>Send Money</small></button>
+</div>
+<p class="small" style="text-align:center">আপনার নির্বাচিত প্যাকেজের মূল্য: <b id="mobilePageAmount"></b></p>
+</div>
+</section>
+
+<section id="paymentDetailsPage" class="hidden">
+<button class="back" onclick="showMobilePaymentPage()">← Back</button>
+<div class="card">
+<div class="pay-head" id="paymentBrandTitle">bKash Send Money</div>
+<div class="pay-amount">পেমেন্টের পরিমাণ<strong id="paymentAmount">৳0</strong></div>
+<div class="payrow"><div><b id="paymentNumberLabel">bKash Send Money Number</b><br><strong id="paymentNumberText" style="font-size:22px;color:#43236d">01627220616</strong></div><button class="copy" onclick="copyNumber('paymentNumberText')">Copy</button></div>
+<div class="send-money-note" id="sendMoneyInstruction">bKash Send Money করুন</div>
+<div class="instruction-box" id="paymentInstructions"><b>পেমেন্ট করার নিয়ম:</b><br>১. bKash অ্যাপ খুলুন।<br>২. Send Money নির্বাচন করে উপরের নম্বরে টাকা পাঠান।<br>৩. Transaction ID (TRX ID) সংগ্রহ করুন।<br>৪. নিচে TRX ID লিখে Verify করুন।</div>
+<h3 class="form-title">যে নম্বর থেকে টাকা পাঠিয়েছেন</h3>
+<input id="orderSender" placeholder="আপনার bKash/Nagad নম্বর" inputmode="tel">
+<h3 class="form-title">Transaction ID (TRX ID)</h3>
+<input id="trx" placeholder="Transaction ID লিখুন" autocomplete="off">
+<button class="buy" id="submitOrderBtn" onclick="submitOrder()">Verify & Continue</button>
+<p class="small" style="text-align:center;margin-top:12px">অর্ডারটি Pending Verification হবে; Admin পেমেন্ট যাচাই করে Complete করবেন।</p>
 </div>
 </section>
 
@@ -335,7 +366,7 @@ let currentPrice=0;
 let currentWalletBalance=0;
 
 function hideAll(){
-['home','products','order','orders','addmoney','profile','admin'].forEach(id=>{
+['home','products','order','mobilePaymentPage','paymentDetailsPage','orders','addmoney','profile','admin'].forEach(id=>{
 document.getElementById(id).classList.add('hidden');
 });
 }
@@ -410,11 +441,51 @@ currentPackage=name;currentPrice=Number(price);
 hideAll();document.getElementById('order').classList.remove('hidden');
 document.getElementById('selectedPackage').textContent=name;
 document.getElementById('selectedPrice').textContent=price+'৳';
-['playerID','paymentMethod','orderSender','trx'].forEach(id=>document.getElementById(id).value='');
-document.getElementById('orderPaymentNumber').classList.add('hidden');
+['playerID','orderSender','trx'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('paymentMethod').value='';
 document.getElementById('walletPaymentInfo').classList.add('hidden');
-document.getElementById('manualPaymentFields').classList.remove('hidden');
+document.getElementById('walletChoice').classList.remove('selected');
+document.getElementById('mobileChoice').classList.remove('selected');
+document.getElementById('walletChoiceBalance').textContent='Balance: ৳'+currentWalletBalance.toFixed(2);
 }
+function chooseOrderPayment(method){
+const wallet=method==='Wallet';
+document.getElementById('paymentMethod').value=wallet?'Wallet':'Mobile Banking';
+document.getElementById('walletChoice').classList.toggle('selected',wallet);
+document.getElementById('mobileChoice').classList.toggle('selected',!wallet);
+document.getElementById('walletPaymentInfo').classList.toggle('hidden',!wallet);
+if(wallet){
+document.getElementById('orderWalletBalance').textContent='৳'+currentWalletBalance.toFixed(2);
+document.getElementById('walletAfterText').textContent='অর্ডারের পর অবশিষ্ট থাকবে: ৳'+(currentWalletBalance-currentPrice).toFixed(2);
+}
+}
+function continueCheckout(){
+const uid=document.getElementById('playerID').value.trim();
+const method=document.getElementById('paymentMethod').value;
+if(!uid){alert('আপনার Player UID লিখুন।');return}
+if(!method){alert('Wallet Pay অথবা bKash/Nagad নির্বাচন করুন।');return}
+if(method==='Wallet'){submitOrder();return}
+showMobilePaymentPage();
+}
+function showMobilePaymentPage(){
+hideAll();document.getElementById('mobilePaymentPage').classList.remove('hidden');
+document.getElementById('mobilePageAmount').textContent='৳'+currentPrice;
+}
+function backToOrder(){hideAll();document.getElementById('order').classList.remove('hidden')}
+function openPaymentDetails(method){
+selectedMobileMethod=method;
+hideAll();document.getElementById('paymentDetailsPage').classList.remove('hidden');
+const brand=method==='bKash'?'bKash':'Nagad';
+document.getElementById('paymentBrandTitle').textContent=brand+' Send Money';
+document.getElementById('paymentNumberLabel').textContent=brand+' Send Money Number';
+document.getElementById('paymentNumberText').textContent='01627220616';
+document.getElementById('paymentAmount').textContent='৳'+currentPrice;
+document.getElementById('sendMoneyInstruction').textContent=brand+' Send Money করুন';
+document.getElementById('paymentInstructions').innerHTML='<b>পেমেন্ট করার নিয়ম:</b><br>১. '+brand+' অ্যাপ খুলুন।<br>২. Send Money নির্বাচন করে উপরের নম্বরে টাকা পাঠান।<br>৩. Transaction ID (TRX ID) সংগ্রহ করুন।<br>৪. নিচে TRX ID লিখে Verify করুন।';
+document.getElementById('orderSender').placeholder='আপনার '+brand+' নম্বর';
+document.getElementById('orderSender').value='';document.getElementById('trx').value='';
+}
+let selectedMobileMethod='';
 function showPaymentNumber(form){
 const isOrder=form==='order';
 const method=document.getElementById(isOrder?'paymentMethod':'addMethod').value;
@@ -586,13 +657,14 @@ finally{spinning=false}
 window.submitOrder=async()=>{
 if(!requireLogin())return;
 const playerUid=document.getElementById('playerID').value.trim();
-const method=document.getElementById('paymentMethod').value;
+const method=document.getElementById('paymentMethod').value==='Mobile Banking'?selectedMobileMethod:document.getElementById('paymentMethod').value;
 const sender=document.getElementById('orderSender').value.trim();
 const trx=document.getElementById('trx').value.trim();
 if(!playerUid||!method||!currentPackage){alert('সব তথ্য পূরণ করুন।');return}
-if(method!=='Wallet'&&(!sender||!trx)){alert('Sender Number ও Transaction ID দিন।');return}
+if(method!=='Wallet'&&(!sender||!trx)){alert('পেমেন্ট নম্বর ও Transaction ID দিন।');return}
+if(method!=='Wallet'&&!['bKash','Nagad'].includes(method)){alert('সঠিক পেমেন্ট মাধ্যম নির্বাচন করুন।');return}
 
-const submitBtn=document.getElementById('submitOrderBtn');
+const submitBtn=document.getElementById(method==='Wallet'?'buyNowBtn':'submitOrderBtn');
 submitBtn.disabled=true;
 const isOffer=prizes.some(p=>p.name===currentPackage);
 const walletRef=doc(db,'users',currentUser.uid);
@@ -652,7 +724,7 @@ paymentMethod:method,senderNumber:sender,transactionId:trx,
 createdAt:serverTimestamp(),offerOrder:false
 });
 }
-alert(method==='Wallet'?'Wallet থেকে ৳'+currentPrice+' কেটে অর্ডার জমা হয়েছে!':'অর্ডার জমা হয়েছে!');
+alert(method==='Wallet'?'Wallet থেকে ৳'+currentPrice+' কেটে অর্ডার জমা হয়েছে!':'আপনার '+method+' অর্ডার Pending হয়েছে। Admin পেমেন্ট যাচাই করবেন।');
 await loadOffer();navigate('orders');
 }catch(e){alert('অর্ডার জমা হয়নি: '+e.message)}
 finally{submitBtn.disabled=false}
