@@ -15,7 +15,7 @@ header{background:#111a2b;padding:17px;display:flex;justify-content:space-betwee
 .logo{font-size:23px;font-weight:900;color:#35d5ff}
 .google{background:#fff;border:0;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
 .container{padding:15px;max-width:650px;margin:auto}
-.hero{background:linear-gradient(120deg,#123b67,#16203c);padding:24px;border-radius:15px;margin:15px 0}
+.home-slider{position:relative;overflow:hidden;border-radius:18px;margin:14px 0 18px;background:linear-gradient(120deg,#7138c8,#a46be8);min-height:178px;box-shadow:0 8px 22px #6633aa22;cursor:pointer;border:1px solid #dfccff}.home-slider img{display:block;width:100%;height:190px;object-fit:cover}.home-slider .slider-caption{position:absolute;inset:auto 0 0;padding:15px 13px;background:linear-gradient(transparent,#241044dd);color:#fff;font-weight:800;font-size:18px;text-shadow:0 2px 4px #000}.home-slider .slider-dots{position:absolute;right:12px;top:10px;background:#ffffffd9;color:#5b2ca0;border-radius:20px;padding:4px 9px;font-size:12px}.admin-input{margin:7px 0 12px}.admin-input label{display:block;font-weight:700;margin:8px 0 5px}.admin-input input{width:100%;padding:11px;border:1px solid #cdb8ee;border-radius:9px;background:#fff;color:#222}.admin-save{background:#7138c8;color:#fff;border:0;border-radius:9px;padding:12px;width:100%;font-weight:800;margin-top:8px}.hero{background:linear-gradient(120deg,#123b67,#16203c);padding:24px;border-radius:15px;margin:15px 0}
 .hero h2{color:#48dfff}
 .notice{background:#17253c;border:1px solid #294968;padding:13px;border-radius:10px;text-align:center;color:#55dcff;margin:14px 0}
 .section-title{font-size:18px;margin:22px 0 12px}
@@ -77,7 +77,7 @@ header{background:#fff;border-bottom:1px solid #e5dcff;box-shadow:0 3px 14px #4b
 .logo{font-size:21px;color:#7138c8;letter-spacing:.2px}
 .google{box-shadow:0 2px 10px #43247720;border:1px solid #eee7ff}
 .container{max-width:680px}
-.hero{background:linear-gradient(125deg,#6d35c5,#a56be9);color:#fff;box-shadow:0 8px 22px #7440c52b}
+.home-slider{position:relative;overflow:hidden;border-radius:18px;margin:14px 0 18px;background:linear-gradient(120deg,#7138c8,#a46be8);min-height:178px;box-shadow:0 8px 22px #6633aa22;cursor:pointer;border:1px solid #dfccff}.home-slider img{display:block;width:100%;height:190px;object-fit:cover}.home-slider .slider-caption{position:absolute;inset:auto 0 0;padding:15px 13px;background:linear-gradient(transparent,#241044dd);color:#fff;font-weight:800;font-size:18px;text-shadow:0 2px 4px #000}.home-slider .slider-dots{position:absolute;right:12px;top:10px;background:#ffffffd9;color:#5b2ca0;border-radius:20px;padding:4px 9px;font-size:12px}.admin-input{margin:7px 0 12px}.admin-input label{display:block;font-weight:700;margin:8px 0 5px}.admin-input input{width:100%;padding:11px;border:1px solid #cdb8ee;border-radius:9px;background:#fff;color:#222}.admin-save{background:#7138c8;color:#fff;border:0;border-radius:9px;padding:12px;width:100%;font-weight:800;margin-top:8px}.hero{background:linear-gradient(125deg,#6d35c5,#a56be9);color:#fff;box-shadow:0 8px 22px #7440c52b}
 .hero h2{color:#fff;margin-top:0}
 .notice{background:#eee5ff;border:1px solid #d8c5ff;color:#6332a9}
 .section-title{color:#4d287f}
@@ -176,10 +176,10 @@ footer{color:#8c7e9e}
 </div>
 </div>
 
-<div class="hero">
-<h2>MAXJO TOPUP</h2>
-<p>Fast & Trusted Gaming Top Up Service</p>
-<small>আপনার পছন্দের প্যাকেজ বেছে নিন</small>
+<div class="home-slider" id="homeSlider" role="button" tabindex="0" onclick="openSliderVideo()" aria-label="ভিডিও দেখতে ট্যাপ করুন">
+<img id="sliderImage" src="" alt="কিভাবে TOPUP করবেন দেখে নিন" onerror="this.style.display='none'">
+<div class="slider-caption" id="sliderCaption">📦 কিভাবে TOPUP করবেন দেখে নিন</div>
+<div class="slider-dots" id="sliderDots">1 / 2</div>
 </div>
 <div class="notice" id="notice">24 HOURS ACTIVE — আমাদের সার্ভিস ২৪ ঘণ্টা চালু থাকে।</div>
 
@@ -333,6 +333,15 @@ footer{color:#8c7e9e}
 <section id="admin" class="hidden">
 <button class="back" onclick="navigate('profile')">← Back</button>
 <h2>⚙ Admin Panel</h2>
+<div class="card" style="padding:14px;margin:12px 0">
+<h3>🖼 Home Slider Settings</h3>
+<p class="small">দুইটি ছবির URL, ছবির লেখা এবং YouTube ভিডিও লিংক এখানে পরিবর্তন করতে পারবেন। প্রতি ২ সেকেন্ডে ছবি বদলাবে।</p>
+<div class="admin-input"><label>প্রথম ছবির লেখা</label><input id="slideTitle1" placeholder="কিভাবে TOPUP করবেন দেখে নিন"><label>প্রথম ছবির Image URL</label><input id="slideImage1" placeholder="https://example.com/topup-guide.jpg"><label>প্রথম ছবির YouTube Link</label><input id="slideVideo1" placeholder="https://youtu.be/VIDEO_ID"></div>
+<hr>
+<div class="admin-input"><label>দ্বিতীয় ছবির লেখা</label><input id="slideTitle2" placeholder="কোনো সমস্যা হলে WhatsApp-এ নক দিন"><label>দ্বিতীয় ছবির Image URL</label><input id="slideImage2" placeholder="https://example.com/whatsapp-support.jpg"><label>দ্বিতীয় ছবির Link (WhatsApp বা YouTube)</label><input id="slideVideo2" placeholder="https://wa.me/8801401422041"></div>
+<button class="admin-save" onclick="saveHomeSliderSettings()">💾 Save Slider Settings</button>
+<p class="small" id="sliderSaveStatus">Save করলে সবার Home Page-এ আপডেট হবে।</p>
+</div>
 <h3>📦 All Orders</h3>
 <div id="adminOrders"></div>
 <h3>💰 Add Money Requests</h3>
@@ -908,7 +917,7 @@ document.getElementById('homeDefaultPhoto').classList.remove('hidden');
 }
 document.getElementById('loginBtn').classList.add('hidden');
 document.getElementById('logoutBtn').classList.remove('hidden');
-if(window.isAdmin){document.getElementById('adminOpen').classList.remove('hidden');listenAdmin()}
+if(window.isAdmin){document.getElementById('adminOpen').classList.remove('hidden');listenAdmin();fillSliderAdminFields()}
 else{document.getElementById('adminOpen').classList.add('hidden')}
 try{await setupWallet(user);listenUser(user);await loadOffer()}
 catch(e){console.error(e);alert('Firebase data load error: '+e.message)}
@@ -933,6 +942,43 @@ document.getElementById('spinResult').innerHTML='';
 showBalance(0);
 }
 });
+
+// Home slider settings are stored in Firestore and can be edited by the admin.
+const defaultSlides=[
+ {title:'📦 কিভাবে TOPUP করবেন দেখে নিন',image:'',link:'https://www.youtube.com/'},
+ {title:'🟢 কোনো সমস্যা হলে WhatsApp-এ নক দিন',image:'',link:'https://wa.me/8801401422041'}
+];
+let homeSlides=defaultSlides.map(x=>({...x})),activeSlide=0;
+function safeWebUrl(value){try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:''}catch{return ''}}
+function drawHomeSlide(){
+ const item=homeSlides[activeSlide]||defaultSlides[activeSlide];
+ const img=document.getElementById('sliderImage');
+ img.style.display=item.image?'block':'none'; if(item.image)img.src=item.image; else img.removeAttribute('src');
+ document.getElementById('sliderCaption').textContent=item.title||defaultSlides[activeSlide].title;
+ document.getElementById('sliderDots').textContent=(activeSlide+1)+' / 2';
+}
+window.openSliderVideo=()=>{const link=safeWebUrl(homeSlides[activeSlide]?.link);if(!link){alert('Admin এখনো এই ছবির জন্য সঠিক লিংক সেট করেননি।');return;}window.open(link,'_blank','noopener');};
+async function loadHomeSliderSettings(){
+ try{const snap=await getDoc(doc(db,'siteSettings','homeSlider'));if(snap.exists()){const d=snap.data();homeSlides=[0,1].map(i=>({title:String(d['title'+(i+1)]||defaultSlides[i].title),image:safeWebUrl(d['image'+(i+1)]),link:safeWebUrl(d['link'+(i+1)])||defaultSlides[i].link}));}drawHomeSlide();}
+ catch(e){console.warn('Slider settings load:',e);drawHomeSlide();}
+}
+window.saveHomeSliderSettings=async()=>{
+ if(!window.isAdmin||!currentUser){alert('Admin access নেই।');return;}
+ const data={};
+ for(let i=1;i<=2;i++){
+  const title=document.getElementById('slideTitle'+i).value.trim()||defaultSlides[i-1].title;
+  const image=safeWebUrl(document.getElementById('slideImage'+i).value.trim());
+  const link=safeWebUrl(document.getElementById('slideVideo'+i).value.trim());
+  if(document.getElementById('slideImage'+i).value.trim()&&!image){alert('ছবি '+i+'-এর URL অবশ্যই https:// দিয়ে শুরু হতে হবে।');return;}
+  if(document.getElementById('slideVideo'+i).value.trim()&&!link){alert('ছবি '+i+'-এর Link সঠিক নয়। https:// লিংক দিন।');return;}
+  data['title'+i]=title;data['image'+i]=image;data['link'+i]=link||defaultSlides[i-1].link;
+ }
+ try{await setDoc(doc(db,'siteSettings','homeSlider'),{...data,updatedAt:Date.now(),updatedBy:currentUser.email});homeSlides=[0,1].map(i=>({title:data['title'+(i+1)],image:data['image'+(i+1)],link:data['link'+(i+1)]}));activeSlide=0;drawHomeSlide();document.getElementById('sliderSaveStatus').textContent='✅ Slider settings saved!';alert('Home Slider আপডেট হয়েছে।');}
+ catch(e){alert('Save হয়নি: '+e.message+' । Firestore Rules-এ siteSettings write permission দিন।');}
+};
+function fillSliderAdminFields(){for(let i=1;i<=2;i++){const x=homeSlides[i-1]||defaultSlides[i-1];document.getElementById('slideTitle'+i).value=x.title;document.getElementById('slideImage'+i).value=x.image;document.getElementById('slideVideo'+i).value=x.link;}}
+loadHomeSliderSettings();
+setInterval(()=>{activeSlide=(activeSlide+1)%2;drawHomeSlide();},2000);
 
 const notices=[
 '24 HOURS ACTIVE — আমাদের সার্ভিস ২৪ ঘণ্টা চালু থাকে।',
